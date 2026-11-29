@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Acervo Acadêmico — Ciências da Natureza | UFPA</title>
+<meta name="description" content="Repositório de trabalhos acadêmicos da Licenciatura em Ciências Naturais — UFPA, Cametá/PA.">
 <meta name="google-site-verification" content="UyjZjEd75GsXWywR0qyGs2EjP7aeQKqI5uPj18dZ_DE" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
@@ -29,7 +30,6 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -45,6 +45,7 @@
     min-height: 100vh;
   }
 
+  /* ===== Cabeçalho ===== */
   header {
     max-width: 900px;
     margin: 0 auto;
@@ -82,7 +83,6 @@
 
   .logo-svg { width: 100%; height: 100%; object-fit: contain; }
 
-  /* Espaço reservado para o brasão oficial da UFPA (envie o arquivo para eu colocar aqui) */
   .logo-ufpa {
     width: 130px;
     height: 130px;
@@ -127,32 +127,29 @@
 
   header .desc {
     color: var(--texto-suave);
-    max-width: 56ch;
+    max-width: 62ch;
     font-size: 0.95rem;
     line-height: 1.7;
   }
 
+  /* ===== Barra fixa: busca + índice de trabalhos ===== */
   .barra-fixa {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgba(240, 248, 232, 0.92);
+    background: rgba(240, 248, 232, 0.94);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    padding: 1rem 0 0.9rem;
+    padding: 0.9rem 0 0.8rem;
     border-bottom: 1px solid var(--borda);
     box-shadow: 0 4px 16px rgba(44, 95, 45, 0.06);
   }
 
-  .cabecalho-acoes {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
+  .cabecalho-acoes { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
 
   .barra-busca {
     width: 100%;
-    padding: 0.9rem 1.3rem;
+    padding: 0.8rem 1.2rem;
     border: 2px solid var(--borda);
     border-radius: var(--raio);
     background: #fff;
@@ -169,53 +166,82 @@
     box-shadow: 0 0 0 4px rgba(116, 169, 66, 0.15), 0 4px 16px var(--sombra);
   }
 
-  .filtros-categoria {
+  .linha-indice {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.9rem;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 0.7rem;
   }
 
-  .chip-categoria {
+  .rotulo-indice {
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--verde-escuro);
+  }
+
+  /* Índice rolável na horizontal: cabe qualquer quantidade de trabalhos sem crescer a barra */
+  .indice-trabalhos {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.2rem 0.1rem 0.4rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--verde-suave) transparent;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .chip-trabalho {
+    flex-shrink: 0;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     border: 2px solid var(--borda);
     background: #fff;
     color: var(--texto-suave);
-    padding: 0.45rem 0.95rem;
+    padding: 0.38rem 0.9rem;
     border-radius: 24px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
-    white-space: nowrap;
+    scroll-snap-align: start;
+    font-family: inherit;
   }
 
-  .chip-categoria:hover { border-color: var(--verde-claro); color: var(--verde-escuro); }
+  .chip-trabalho:hover,
+  .chip-trabalho:focus-visible {
+    border-color: var(--verde-claro);
+    color: var(--verde-escuro);
+    outline: none;
+  }
 
-  .chip-categoria.ativo {
+  .chip-trabalho.ativo {
     background: linear-gradient(135deg, var(--verde-medio) 0%, var(--azul-laboratorio) 100%);
     border-color: transparent;
     color: #fff;
     box-shadow: 0 3px 10px var(--sombra);
   }
 
-  .resumo-acervo {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-top: 0.8rem;
-    flex-wrap: wrap;
-  }
+  .resumo-acervo { margin-top: 0.3rem; }
 
   .contador {
-    font-size: 0.85rem;
+    display: inline-block;
+    font-size: 0.82rem;
     color: var(--verde-escuro);
     background: linear-gradient(135deg, var(--folha-clara) 0%, var(--verde-suave) 100%);
-    padding: 0.4rem 0.9rem;
+    padding: 0.3rem 0.8rem;
     border-radius: 24px;
     font-weight: 600;
     box-shadow: 0 2px 6px var(--sombra);
   }
 
+  /* ===== Lista de trabalhos ===== */
   main {
     max-width: 900px;
     margin: 0 auto;
@@ -230,22 +256,10 @@
 
   .grade-trabalhos {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.4rem;
+    align-items: stretch;
   }
-
-  .secao-acervo-titulo { color: var(--verde-escuro); font-size: 1.15rem; margin: 0 0 1rem; }
-  .preview-pdf { display: none !important; }
-  .card-trabalho { cursor: default; border: 1px solid var(--borda); border-left: 5px solid var(--verde-suave); }
-  .card-trabalho.word { border-left-color: var(--azul-word); }
-  .card-trabalho:hover { transform: translateY(-2px); }
-  .info-card { padding: 1rem 1.15rem; }
-  .titulo-card { font-size: 1.04rem; margin-bottom: 0.45rem; }
-  .acoes-trabalho { display:flex; gap:.55rem; flex-wrap:wrap; margin-top:.85rem; }
-  .acao-trabalho { border:1px solid var(--borda); background:#fff; color:var(--verde-escuro); border-radius:8px; padding:.48rem .78rem; font:600 .8rem inherit; cursor:pointer; text-decoration:none; }
-  .acao-trabalho.principal { background:var(--verde-escuro); color:#fff; border-color:var(--verde-escuro); }
-  .citacao-trabalho { margin-top:.8rem; padding:.8rem .9rem; background:#F6FAF2; border:1px solid var(--borda); border-radius:9px; color:var(--texto-suave); font-size:.82rem; line-height:1.55; overflow-wrap:anywhere; }
-  .citacao-legenda { display:block; color:var(--verde-escuro); font-weight:700; margin-bottom:.25rem; }
 
   .card-trabalho {
     background: #fff;
@@ -254,23 +268,36 @@
     box-shadow: 0 3px 12px var(--sombra);
     overflow: hidden;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    cursor: pointer;
-    height: 100%;
     display: flex;
     flex-direction: column;
   }
 
   .card-trabalho:hover {
-    transform: translateY(-5px) scale(1.01);
+    transform: translateY(-4px);
     border-left-color: var(--azul-laboratorio);
     box-shadow: 0 10px 28px var(--sombra-forte);
   }
 
   .card-trabalho.word { border-left-color: var(--azul-word); }
-  .card-trabalho.word:hover {
-    border-left-color: var(--azul-word);
-    box-shadow: 0 10px 28px rgba(43, 87, 154, 0.22);
+
+  .card-trabalho.destaque {
+    animation: destacar 1.6s ease-out;
   }
+
+  @keyframes destacar {
+    0%, 60% { box-shadow: 0 0 0 4px rgba(42, 118, 181, 0.45), 0 10px 28px var(--sombra-forte); }
+    100% { box-shadow: 0 3px 12px var(--sombra); }
+  }
+
+  .card-abrir {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    outline: none;
+  }
+
+  .card-abrir:focus-visible { box-shadow: inset 0 0 0 3px var(--azul-claro); }
 
   .preview-pdf {
     width: 100%;
@@ -302,7 +329,10 @@
     padding: 0 1rem;
   }
 
-  .info-card { padding: 1.2rem; flex: 1; display: flex; flex-direction: column; }
+  .aviso-preview { text-align: center; color: var(--texto-suave); font-size: 0.85rem; }
+  .aviso-preview span { font-size: 2.2rem; }
+
+  .info-card { padding: 1.1rem 1.2rem 0.9rem; flex: 1; display: flex; flex-direction: column; }
 
   .etiquetas-card { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
 
@@ -316,44 +346,76 @@
 
   .tipo-arquivo.pdf { background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%); color: #DC2626; }
   .tipo-arquivo.word { background: linear-gradient(135deg, #E8F0FA 0%, #BFD4F2 100%); color: var(--azul-word); }
-
-  .tag-categoria {
-    display: inline-block;
-    font-size: 0.72rem;
-    padding: 0.22rem 0.55rem;
-    border-radius: 6px;
-    font-weight: 600;
-    background: var(--folha-clara);
-    color: var(--verde-escuro);
-    border: 1px solid var(--verde-suave);
-  }
-
-  .titulo-card {
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: var(--texto-escuro);
-    margin-bottom: 0.7rem;
-    line-height: 1.4;
-    flex: 1;
-  }
-
-  .meta-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.78rem;
-    color: var(--texto-suave);
-  }
+  .tipo-arquivo.outro { background: var(--folha-clara); color: var(--verde-escuro); }
 
   .tag-ano {
     background: linear-gradient(135deg, var(--azul-suave) 0%, var(--azul-claro) 100%);
     color: var(--azul-laboratorio);
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
     font-weight: 700;
+    font-size: 0.72rem;
   }
 
-  .abrir-direto { color: var(--azul-laboratorio); font-weight: 600; font-size: 0.75rem; }
+  .titulo-card {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texto-escuro);
+    margin-bottom: 0.6rem;
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .abrir-direto { color: var(--azul-laboratorio); font-weight: 600; font-size: 0.78rem; }
+
+  /* ===== Citação ABNT ===== */
+  .citacao {
+    border-top: 1px dashed var(--borda);
+    background: #FAFDF6;
+    padding: 0.85rem 1.2rem 1rem;
+  }
+
+  .citacao-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .citacao-rotulo {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--verde-escuro);
+  }
+
+  .botao-copiar {
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.28rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--borda);
+    background: #fff;
+    color: var(--azul-laboratorio);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .botao-copiar:hover { border-color: var(--azul-laboratorio); }
+  .botao-copiar.copiado { background: var(--verde-medio); border-color: var(--verde-medio); color: #fff; }
+
+  .citacao-texto {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--texto-escuro);
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
 
   .vazio, .carregando {
     color: var(--texto-suave);
@@ -389,8 +451,9 @@
   }
 
   footer strong { color: var(--verde-escuro); }
+  footer .assinatura { margin-top: 1.2rem; font-size: 0.85rem; }
 
-  /* ===== Modal visualizador ===== */
+  /* ===== Modal (documentos Word) ===== */
   .overlay-modal {
     position: fixed;
     inset: 0;
@@ -477,12 +540,7 @@
 
   .fechar-modal:hover { background: #FEE2E2; color: #DC2626; }
 
-  .corpo-modal {
-    flex: 1;
-    overflow-y: auto;
-    background: #F7F9F5;
-  }
-
+  .corpo-modal { flex: 1; overflow-y: auto; background: #F7F9F5; }
   .corpo-modal iframe { width: 100%; height: 100%; border: none; }
 
   .conteudo-docx {
@@ -509,12 +567,21 @@
     height: 100%;
     color: var(--texto-suave);
     gap: 0.6rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 
   @media (max-width: 640px) {
     header { padding: 1.8rem 1.25rem 1.2rem; }
     header h1 { font-size: 1.8rem; }
     .marca { flex-direction: column; text-align: center; gap: 0.7rem; }
+    .logo-ufpa { margin-left: 0; }
+    .cabecalho-acoes { padding: 0 1.25rem; }
+    .rotulo-indice { display: none; }
     main { padding: 1.2rem 1.25rem 4rem; }
     .grade-trabalhos { grid-template-columns: 1fr; }
     .caixa-modal { height: 92vh; }
@@ -540,13 +607,16 @@
   </div>
   <h1>Acervo Acadêmico</h1>
   <p class="curso">Repositório de Trabalhos — Estágio Supervisionado e Produções Acadêmicas</p>
-  <p class="desc">PDF e Word abrem direto, sem download forçado.</p>
+  <p class="desc">Cada trabalho publicado aparece automaticamente no índice abaixo, com a referência pronta no padrão ABNT para você copiar e citar.</p>
 </header>
 
-<div class="barra-fixa">
+<div class="barra-fixa" id="barra-fixa">
   <div class="cabecalho-acoes">
-    <input type="search" class="barra-busca" id="busca" list="lista-trabalhos" placeholder="🔍 Pesquisar pelo nome do trabalho ou ano…" aria-label="Buscar trabalhos"><datalist id="lista-trabalhos"></datalist>
-    <div class="filtros-categoria" id="filtros-categoria"></div>
+    <input type="search" class="barra-busca" id="busca" placeholder="🔍 Buscar trabalho por nome ou ano…" aria-label="Buscar trabalhos">
+    <div class="linha-indice">
+      <span class="rotulo-indice">Trabalhos</span>
+      <nav class="indice-trabalhos" id="indice-trabalhos" aria-label="Índice de trabalhos"></nav>
+    </div>
     <div class="resumo-acervo">
       <span class="contador" id="contador-total">0 trabalhos</span>
     </div>
@@ -558,14 +628,14 @@
 <footer>
   <strong>Acervo Acadêmico — Ciências da Natureza | UFPA</strong><br>
   Trabalhos de Licenciatura em Ciências Naturais — Cametá/PA
-  <p style="margin-top:1.2rem;font-size:0.85rem;">
+  <p class="assinatura">
     <strong style="letter-spacing:0.03em;">MENDES, 2026</strong><br>
     gabigolgabriel421@gmail.com
   </p>
 </footer>
 
-<!-- Modal visualizador (PDF via iframe, Word convertido para HTML) -->
-<div class="overlay-modal" id="overlay-modal">
+<!-- Modal visualizador (documentos Word convertidos para HTML) -->
+<div class="overlay-modal" id="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
   <div class="caixa-modal">
     <div class="cabecalho-modal">
       <span class="titulo-modal" id="titulo-modal">Documento</span>
@@ -582,21 +652,24 @@
 <script>
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
+  // ===== Configurações =====
   const REPO_USUARIO = "bielsshdropnet-ai";
   const REPO_NOME = "meus-trabalhos";
   const BRANCHES_POSSIVEIS = ["main", "master"];
 
-  const REGRAS_CATEGORIA = [
-    { categoria: "Estágio Supervisionado", palavras: ["estagio", "estágio"] },
-    { categoria: "Relato de Experiência", palavras: ["relato"] },
-    { categoria: "Relatório de Aula", palavras: ["aula"] },
-  ];
-  const CATEGORIA_OUTROS = "Outros";
+  // Dados usados na citação ABNT de cada trabalho
+  const AUTOR_ABNT = "MENDES, Gabriel de Jesus Serrão";
+  const TIPO_TRABALHO = "Trabalho acadêmico (Licenciatura em Ciências Naturais)";
+  const INSTITUICAO_ABNT = "Faculdade de Ciências Naturais, Universidade Federal do Pará, Cametá";
 
+  const PALAVRAS_MINUSCULAS = ["de", "da", "do", "das", "dos", "e", "em", "a", "o", "para", "com", "na", "no", "nas", "nos", "ao", "por"];
+  const MESES_ABNT = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+
+  // ===== Elementos =====
   const conteudo = document.getElementById("conteudo");
   const busca = document.getElementById("busca");
-  const filtrosCategoriaEl = document.getElementById("filtros-categoria");
-  const listaTrabalhosEl = document.getElementById("lista-trabalhos");
+  const barraFixa = document.getElementById("barra-fixa");
+  const indiceEl = document.getElementById("indice-trabalhos");
   const contadorEl = document.getElementById("contador-total");
   const overlayModal = document.getElementById("overlay-modal");
   const tituloModal = document.getElementById("titulo-modal");
@@ -606,24 +679,36 @@
   const fecharModalBtn = document.getElementById("fechar-modal");
 
   let todosTrabalhos = [];
-  let categoriaAtiva = "Todos";
 
-  function getLinkRaw(branch, caminho) {
-    return `https://raw.githubusercontent.com/${REPO_USUARIO}/${REPO_NOME}/${branch}/${caminho}`;
+  // ===== Utilitários =====
+  function escaparHtml(texto) {
+    return String(texto).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
-  // Link "que abre, não baixa" — usado só para o PDF ir direto ao visualizador nativo do celular
+  function getLinkRaw(branch, caminho) {
+    const caminhoCodificado = caminho.split("/").map(encodeURIComponent).join("/");
+    return `https://raw.githubusercontent.com/${REPO_USUARIO}/${REPO_NOME}/${branch}/${caminhoCodificado}`;
+  }
+
+  // Link "que abre, não baixa" — leva o PDF ao visualizador nativo do navegador/celular
   function getLinkVisualizar(branch, caminho) {
-    return `https://raw.githack.com/${REPO_USUARIO}/${REPO_NOME}/${branch}/${caminho}`;
+    const caminhoCodificado = caminho.split("/").map(encodeURIComponent).join("/");
+    return `https://raw.githack.com/${REPO_USUARIO}/${REPO_NOME}/${branch}/${caminhoCodificado}`;
   }
 
   function formatarTitulo(caminho) {
     const nomeArquivo = caminho.split("/").pop();
-    return nomeArquivo
+    const palavras = nomeArquivo
       .replace(/\.[^.]+$/, "")
       .replace(/[-_]+/g, " ")
-      .split(" ")
-      .map(palavra => palavra.charAt(0).toUpperCase() + palavra.slice(1))
+      .trim()
+      .split(/\s+/);
+    return palavras
+      .map((palavra, i) => {
+        const minuscula = palavra.toLowerCase();
+        if (i > 0 && PALAVRAS_MINUSCULAS.includes(minuscula)) return minuscula;
+        return palavra.charAt(0).toUpperCase() + palavra.slice(1);
+      })
       .join(" ");
   }
 
@@ -639,40 +724,84 @@
     return "outro";
   }
 
-  function getCategoria(caminho) {
-    const semAcento = caminho.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    for (const regra of REGRAS_CATEGORIA) {
-      if (regra.palavras.some(p => semAcento.includes(p.normalize("NFD").replace(/[\u0300-\u036f]/g, "")))) {
-        return regra.categoria;
-      }
-    }
-    return CATEGORIA_OUTROS;
+  // "Acesso em:" — data de hoje (quando a pessoa abre o site e copia a citação), no padrão ABNT
+  function dataAcessoABNT() {
+    const hoje = new Date();
+    return `${hoje.getDate()} ${MESES_ABNT[hoje.getMonth()]} ${hoje.getFullYear()}`;
   }
 
+  // Monta a referência ABNT (NBR 6023) do trabalho: versão com formatação (título em negrito) e versão em texto puro
+  function montarCitacao(t) {
+    const ano = t.ano || "[s.d.]";
+    const acesso = dataAcessoABNT();
+    const link = t.rawUrl;
+
+    const html =
+      `${escaparHtml(AUTOR_ABNT)}. <strong>${escaparHtml(t.titulo)}</strong>. ${ano}. ` +
+      `${escaparHtml(TIPO_TRABALHO)} – ${escaparHtml(INSTITUICAO_ABNT)}, ${ano}. ` +
+      `Disponível em: ${escaparHtml(link)}. Acesso em: ${acesso}.`;
+
+    const texto =
+      `${AUTOR_ABNT}. ${t.titulo}. ${ano}. ` +
+      `${TIPO_TRABALHO} – ${INSTITUICAO_ABNT}, ${ano}. ` +
+      `Disponível em: ${link}. Acesso em: ${acesso}.`;
+
+    return { html, texto };
+  }
+
+  async function copiarTexto(texto) {
+    try {
+      await navigator.clipboard.writeText(texto);
+      return true;
+    } catch (e) {
+      // Plano B para navegadores sem permissão de área de transferência
+      const area = document.createElement("textarea");
+      area.value = texto;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      area.remove();
+      return ok;
+    }
+  }
+
+  // ===== Pré-visualização de PDF (só carrega quando o card aparece na tela) =====
   async function renderizarPrimeiraPagina(pdfUrl, elementoContainer) {
     try {
-      const loadingTask = pdfjsLib.getDocument({
+      const pdf = await pdfjsLib.getDocument({
         url: pdfUrl,
         cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
         cMapPacked: true,
-      });
-      const pdf = await loadingTask.promise;
+      }).promise;
       const pagina = await pdf.getPage(1);
-      const escala = 1.5;
-      const viewport = pagina.getViewport({ scale: escala });
+      const viewport = pagina.getViewport({ scale: 1.5 });
       const canvas = document.createElement("canvas");
-      const contexto = canvas.getContext("2d");
       canvas.width = viewport.width;
       canvas.height = viewport.height;
-      await pagina.render({ canvasContext: contexto, viewport: viewport }).promise;
+      await pagina.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
       elementoContainer.innerHTML = "";
       elementoContainer.appendChild(canvas);
     } catch (erro) {
       console.warn("Pré-visualização indisponível:", erro);
-      elementoContainer.innerHTML = `<div style="text-align:center;color:var(--texto-suave);"><span style="font-size:2.5rem;">📄</span><br>Pré-visualização indisponível</div>`;
+      elementoContainer.innerHTML = `<div class="aviso-preview"><span>📄</span><br>Pré-visualização indisponível</div>`;
     }
   }
 
+  const observador = ("IntersectionObserver" in window)
+    ? new IntersectionObserver((entradas) => {
+        entradas.forEach(entrada => {
+          if (!entrada.isIntersecting) return;
+          const el = entrada.target;
+          observador.unobserve(el);
+          if (el.dataset.url) renderizarPrimeiraPagina(el.dataset.url, el);
+        });
+      }, { rootMargin: "200px" })
+    : null;
+
+  // ===== Busca dos arquivos no GitHub =====
   async function buscarNaBranch(branch) {
     const url = `https://api.github.com/repos/${REPO_USUARIO}/${REPO_NOME}/git/trees/${branch}?recursive=1`;
     const resp = await fetch(url);
@@ -680,14 +809,14 @@
     const dados = await resp.json();
     if (!Array.isArray(dados.tree)) return null;
     return dados.tree
-      .filter(item => item.type === "blob" && /\.(pdf|docx?|doc)$/i.test(item.path))
-      .map(item => ({
+      .filter(item => item.type === "blob" && /\.(pdf|docx?)$/i.test(item.path))
+      .map((item, i) => ({
+        id: `trabalho-${i}`,
         titulo: formatarTitulo(item.path),
         ano: extrairAno(item.path),
         tipo: getTipoArquivo(item.path),
-        categoria: getCategoria(item.path),
         caminho: item.path,
-        branch: branch,
+        branch,
         rawUrl: getLinkRaw(branch, item.path),
         visualizarUrl: getLinkVisualizar(branch, item.path),
       }))
@@ -706,30 +835,52 @@
     return [];
   }
 
-  function montarFiltrosCategoria(lista) {
-    const categoriasPresentes = [...new Set(lista.map(t => t.categoria))];
-    const ordem = ["Relatório de Aula", "Relato de Experiência", "Estágio Supervisionado", "Outros"];
-    const categoriasOrdenadas = ordem.filter(c => categoriasPresentes.includes(c));
-    const todasCategorias = ["Todos", ...categoriasOrdenadas];
-
-    filtrosCategoriaEl.innerHTML = "";
-    todasCategorias.forEach(cat => {
+  // ===== Índice de trabalhos (substitui os filtros "Todos / Outros") =====
+  function montarIndice(lista) {
+    indiceEl.innerHTML = "";
+    lista.forEach(t => {
       const chip = document.createElement("button");
       chip.type = "button";
-      chip.className = "chip-categoria" + (cat === categoriaAtiva ? " ativo" : "");
-      chip.textContent = cat;
-      chip.addEventListener("click", () => {
-        categoriaAtiva = cat;
-        aplicarFiltros();
-        [...filtrosCategoriaEl.children].forEach(c => c.classList.remove("ativo"));
-        chip.classList.add("ativo");
-      });
-      filtrosCategoriaEl.appendChild(chip);
+      chip.className = "chip-trabalho";
+      chip.dataset.alvo = t.id;
+      chip.textContent = t.titulo;
+      chip.title = t.titulo;
+      chip.addEventListener("click", () => irParaTrabalho(t.id));
+      indiceEl.appendChild(chip);
     });
   }
 
-  // 🖼️ Abre o modal e carrega o conteúdo: PDF via iframe nativo, Word convertido com mammoth.js
-  // 🚪 Roteador: PDF abre direto no visualizador nativo (nova aba); Word abre no modal convertido
+  function irParaTrabalho(id) {
+    const card = document.getElementById(id);
+    if (!card) return;
+
+    const deslocamento = barraFixa.offsetHeight + 16;
+    const topo = card.getBoundingClientRect().top + window.scrollY - deslocamento;
+    window.scrollTo({ top: topo, behavior: "smooth" });
+
+    card.classList.remove("destaque");
+    void card.offsetWidth; // reinicia a animação
+    card.classList.add("destaque");
+
+    [...indiceEl.children].forEach(c => c.classList.toggle("ativo", c.dataset.alvo === id));
+  }
+
+  // Marca no índice o trabalho que está na tela enquanto a pessoa rola
+  function acompanharRolagem() {
+    const cards = [...document.querySelectorAll(".card-trabalho")];
+    if (!cards.length) return;
+    const linha = barraFixa.offsetHeight + window.innerHeight * 0.25;
+    let atual = cards[0];
+    for (const card of cards) {
+      if (card.getBoundingClientRect().top <= linha) atual = card;
+    }
+    [...indiceEl.children].forEach(c => {
+      const ativo = c.dataset.alvo === atual.id;
+      c.classList.toggle("ativo", ativo);
+    });
+  }
+
+  // ===== Abrir documentos =====
   function abrirDocumento(trabalho) {
     if (trabalho.tipo === "pdf") {
       window.open(trabalho.visualizarUrl + "#view=FitH", "_blank", "noopener,noreferrer");
@@ -749,6 +900,7 @@
       corpoModal.innerHTML = `<div class="carregando-modal"><span style="font-size:2.2rem;">📘</span><span>Abrindo documento…</span></div>`;
       try {
         const resp = await fetch(trabalho.rawUrl);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
         const buffer = await resp.arrayBuffer();
         const resultado = await mammoth.convertToHtml({ arrayBuffer: buffer });
         corpoModal.innerHTML = `<div class="conteudo-docx">${resultado.value}</div>`;
@@ -771,127 +923,128 @@
   overlayModal.addEventListener("click", (e) => { if (e.target === overlayModal) fecharModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharModal(); });
 
-  function dataAcessoABNT() {
-    return new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "jan.", year: "numeric", timeZone: "America/Belem" }).format(new Date());
-  }
+  // ===== Cards =====
+  function criarCard(t) {
+    const ehPdf = t.tipo === "pdf";
+    const ehWord = t.tipo === "word";
+    const citacao = montarCitacao(t);
 
-  function gerarCitacao(trabalho) {
-    const autor = "MENDES, Gabriel de Jesus Serrão";
-    const ano = trabalho.ano || "[s. d.]";
-    const titulo = trabalho.titulo.replace(/[.]+$/, "");
-    const url = trabalho.visualizarUrl;
-    return `${autor}. ${titulo}. Cametá: Acervo Acadêmico — Ciências da Natureza | UFPA, ${ano}. Disponível em: ${url}. Acesso em: ${dataAcessoABNT()}.`;
-  }
+    const card = document.createElement("article");
+    card.className = `card-trabalho${ehWord ? " word" : ""}`;
+    card.id = t.id;
 
-  async function copiarCitacao(trabalho, botao) {
-    const texto = gerarCitacao(trabalho); // A data é calculada no instante da cópia.
-    try {
-      await navigator.clipboard.writeText(texto);
-      const original = botao.textContent;
-      botao.textContent = "✓ Citação copiada";
-      setTimeout(() => botao.textContent = original, 1800);
-    } catch (erro) {
-      const campo = document.createElement("textarea");
-      campo.value = texto;
-      document.body.appendChild(campo);
-      campo.select();
-      document.execCommand("copy");
-      campo.remove();
-      botao.textContent = "✓ Citação copiada";
-      setTimeout(() => botao.textContent = "Copiar citação ABNT", 1800);
-    }
+    card.innerHTML = `
+      <div class="card-abrir" role="button" tabindex="0" aria-label="Abrir: ${escaparHtml(t.titulo)}">
+        <div class="preview-pdf ${ehWord ? "preview-word" : ""}" ${ehPdf ? `data-url="${escaparHtml(t.rawUrl)}"` : ""}>
+          ${ehPdf
+            ? `<div class="aviso-preview"><span>📄</span><br>Carregando pré-visualização…</div>`
+            : ehWord
+              ? `<span class="icone-word">📘</span><span class="texto-preview-word">Documento Word<br>Abre direto para visualização</span>`
+              : `<span style="font-size:2rem;">📎</span>`}
+        </div>
+        <div class="info-card">
+          <div class="etiquetas-card">
+            <span class="tipo-arquivo ${t.tipo}">${ehPdf ? "PDF" : ehWord ? "Word" : "Arquivo"}</span>
+            ${t.ano ? `<span class="tag-ano">${t.ano}</span>` : ""}
+          </div>
+          <h3 class="titulo-card">${escaparHtml(t.titulo)}</h3>
+          <span class="abrir-direto">Abrir documento ↗</span>
+        </div>
+      </div>
+      <div class="citacao">
+        <div class="citacao-topo">
+          <span class="citacao-rotulo">Como citar (ABNT)</span>
+          <button type="button" class="botao-copiar">Copiar citação</button>
+        </div>
+        <p class="citacao-texto">${citacao.html}</p>
+      </div>
+    `;
+
+    const areaAbrir = card.querySelector(".card-abrir");
+    areaAbrir.addEventListener("click", () => abrirDocumento(t));
+    areaAbrir.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirDocumento(t); }
+    });
+
+    const botaoCopiar = card.querySelector(".botao-copiar");
+    botaoCopiar.addEventListener("click", async () => {
+      // Recalcula na hora do clique para a data de acesso ser a do momento da cópia
+      const ok = await copiarTexto(montarCitacao(t).texto);
+      botaoCopiar.textContent = ok ? "Copiado ✓" : "Não foi possível copiar";
+      botaoCopiar.classList.toggle("copiado", ok);
+      setTimeout(() => {
+        botaoCopiar.textContent = "Copiar citação";
+        botaoCopiar.classList.remove("copiado");
+      }, 2000);
+    });
+
+    return card;
   }
 
   function renderizarLista(lista) {
     conteudo.innerHTML = "";
+
     if (lista.length === 0) {
-      conteudo.innerHTML = `<p class="vazio">Nenhum trabalho encontrado. ${todosTrabalhos.length > 0 ? 'Tente outro termo de busca ou categoria.' : 'Envie arquivos .pdf, .doc ou .docx para o repositório e eles aparecerão aqui!'}</p>`;
+      const aviso = document.createElement("p");
+      aviso.className = "vazio";
+      aviso.textContent = todosTrabalhos.length > 0
+        ? "Nenhum trabalho encontrado. Tente outro termo de busca."
+        : "Nenhum trabalho publicado ainda. Envie arquivos .pdf, .doc ou .docx para o repositório e eles aparecerão aqui!";
+      conteudo.appendChild(aviso);
       return;
     }
-
-    const tituloSecao = document.createElement("h2");
-    tituloSecao.className = "secao-acervo-titulo";
-    tituloSecao.textContent = "Trabalhos publicados";
-    conteudo.appendChild(tituloSecao);
 
     const grade = document.createElement("div");
     grade.className = "grade-trabalhos";
 
     lista.forEach(t => {
-      const card = document.createElement("article");
-      card.className = `card-trabalho ${t.tipo === 'word' ? 'word' : ''}`;
-      const tipoLabel = t.tipo === "pdf" ? "PDF" : t.tipo === "word" ? "Word" : "Arquivo";
-      const info = document.createElement("div");
-      info.className = "info-card";
-      info.innerHTML = `
-        <div class="etiquetas-card">
-          <span class="tipo-arquivo ${t.tipo}">${tipoLabel}</span>
-          <span class="tag-categoria">${t.categoria}</span>
-        </div>
-        <h3 class="titulo-card"></h3>
-        <div class="meta-card">
-          ${t.ano ? `<span class="tag-ano">${t.ano}</span>` : "<span></span>"}
-          <span class="abrir-direto">Disponível para consulta</span>
-        </div>
-        <div class="acoes-trabalho">
-          <button type="button" class="acao-trabalho principal">Abrir trabalho ↗</button>
-          <a class="acao-trabalho" href="${t.rawUrl}" download>Baixar arquivo</a>
-          <button type="button" class="acao-trabalho copiar">Copiar citação ABNT</button>
-        </div>
-        <div class="citacao-trabalho"><span class="citacao-legenda">Referência para citação (ABNT)</span><span class="texto-citacao"></span></div>
-      `;
-      info.querySelector(".titulo-card").textContent = t.titulo;
-      info.querySelector(".texto-citacao").textContent = gerarCitacao(t);
-      info.querySelector(".principal").addEventListener("click", () => abrirDocumento(t));
-      info.querySelector(".copiar").addEventListener("click", e => copiarCitacao(t, e.currentTarget));
-      card.appendChild(info);
+      const card = criarCard(t);
       grade.appendChild(card);
+      const previewEl = card.querySelector(".preview-pdf[data-url]");
+      if (previewEl) {
+        if (observador) observador.observe(previewEl);
+        else renderizarPrimeiraPagina(previewEl.dataset.url, previewEl);
+      }
     });
+
     conteudo.appendChild(grade);
+    acompanharRolagem();
   }
 
   function aplicarFiltros() {
-    const termoBusca = busca.value.toLowerCase().trim();
-    let filtrados = todosTrabalhos;
+    const termo = busca.value.toLowerCase().trim();
+    const filtrados = termo
+      ? todosTrabalhos.filter(t => t.titulo.toLowerCase().includes(termo) || t.ano.includes(termo))
+      : todosTrabalhos;
 
-    if (categoriaAtiva !== "Todos") {
-      filtrados = filtrados.filter(t => t.categoria === categoriaAtiva);
-    }
-    if (termoBusca) {
-      filtrados = filtrados.filter(t =>
-        t.titulo.toLowerCase().includes(termoBusca) || t.ano.includes(termoBusca)
-      );
-    }
+    contadorEl.textContent = `${filtrados.length} trabalho${filtrados.length !== 1 ? "s" : ""}`;
+    montarIndice(filtrados);
     renderizarLista(filtrados);
   }
 
   async function montarSite() {
     conteudo.innerHTML = `<p class="carregando">Carregando trabalhos…</p>`;
 
-    let trabalhos = [];
     try {
-      trabalhos = await buscarTodosArquivos();
+      todosTrabalhos = await buscarTodosArquivos();
     } catch (e) {
       conteudo.innerHTML = `<p class="vazio">⚠️ Não foi possível carregar os arquivos. Verifique a conexão e recarregue a página.</p>`;
       return;
     }
 
-    todosTrabalhos = trabalhos;
-    listaTrabalhosEl.innerHTML = "";
-    trabalhos.forEach(t => {
-      const opcao = document.createElement("option");
-      opcao.value = t.titulo;
-      listaTrabalhosEl.appendChild(opcao);
-    });
-    contadorEl.textContent = `${trabalhos.length} trabalho${trabalhos.length !== 1 ? 's' : ''}`;
-    montarFiltrosCategoria(trabalhos);
-    renderizarLista(trabalhos);
-
-    busca.addEventListener("input", aplicarFiltros);
+    aplicarFiltros();
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montarSite, { once: true });
-  else montarSite();
+  busca.addEventListener("input", aplicarFiltros);
+
+  let rolagemAgendada = false;
+  window.addEventListener("scroll", () => {
+    if (rolagemAgendada) return;
+    rolagemAgendada = true;
+    requestAnimationFrame(() => { acompanharRolagem(); rolagemAgendada = false; });
+  }, { passive: true });
+
+  montarSite();
 </script>
 
 </body>
