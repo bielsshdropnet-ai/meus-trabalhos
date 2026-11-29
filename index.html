@@ -230,9 +230,22 @@
 
   .grade-trabalhos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 1.4rem;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
   }
+
+  .secao-acervo-titulo { color: var(--verde-escuro); font-size: 1.15rem; margin: 0 0 1rem; }
+  .preview-pdf { display: none !important; }
+  .card-trabalho { cursor: default; border: 1px solid var(--borda); border-left: 5px solid var(--verde-suave); }
+  .card-trabalho.word { border-left-color: var(--azul-word); }
+  .card-trabalho:hover { transform: translateY(-2px); }
+  .info-card { padding: 1rem 1.15rem; }
+  .titulo-card { font-size: 1.04rem; margin-bottom: 0.45rem; }
+  .acoes-trabalho { display:flex; gap:.55rem; flex-wrap:wrap; margin-top:.85rem; }
+  .acao-trabalho { border:1px solid var(--borda); background:#fff; color:var(--verde-escuro); border-radius:8px; padding:.48rem .78rem; font:600 .8rem inherit; cursor:pointer; text-decoration:none; }
+  .acao-trabalho.principal { background:var(--verde-escuro); color:#fff; border-color:var(--verde-escuro); }
+  .citacao-trabalho { margin-top:.8rem; padding:.8rem .9rem; background:#F6FAF2; border:1px solid var(--borda); border-radius:9px; color:var(--texto-suave); font-size:.82rem; line-height:1.55; overflow-wrap:anywhere; }
+  .citacao-legenda { display:block; color:var(--verde-escuro); font-weight:700; margin-bottom:.25rem; }
 
   .card-trabalho {
     background: #fff;
@@ -532,7 +545,7 @@
 
 <div class="barra-fixa">
   <div class="cabecalho-acoes">
-    <input type="search" class="barra-busca" id="busca" placeholder="🔍 Buscar trabalho por nome ou ano…" aria-label="Buscar trabalhos">
+    <input type="search" class="barra-busca" id="busca" list="lista-trabalhos" placeholder="🔍 Pesquisar pelo nome do trabalho ou ano…" aria-label="Buscar trabalhos"><datalist id="lista-trabalhos"></datalist>
     <div class="filtros-categoria" id="filtros-categoria"></div>
     <div class="resumo-acervo">
       <span class="contador" id="contador-total">0 trabalhos</span>
@@ -583,6 +596,7 @@
   const conteudo = document.getElementById("conteudo");
   const busca = document.getElementById("busca");
   const filtrosCategoriaEl = document.getElementById("filtros-categoria");
+  const listaTrabalhosEl = document.getElementById("lista-trabalhos");
   const contadorEl = document.getElementById("contador-total");
   const overlayModal = document.getElementById("overlay-modal");
   const tituloModal = document.getElementById("titulo-modal");
@@ -757,64 +771,82 @@
   overlayModal.addEventListener("click", (e) => { if (e.target === overlayModal) fecharModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharModal(); });
 
+  function dataAcessoABNT() {
+    return new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "jan.", year: "numeric", timeZone: "America/Belem" }).format(new Date());
+  }
+
+  function gerarCitacao(trabalho) {
+    const autor = "MENDES, Gabriel de Jesus Serrão";
+    const ano = trabalho.ano || "[s. d.]";
+    const titulo = trabalho.titulo.replace(/[.]+$/, "");
+    const url = trabalho.visualizarUrl;
+    return `${autor}. ${titulo}. Cametá: Acervo Acadêmico — Ciências da Natureza | UFPA, ${ano}. Disponível em: ${url}. Acesso em: ${dataAcessoABNT()}.`;
+  }
+
+  async function copiarCitacao(trabalho, botao) {
+    const texto = gerarCitacao(trabalho); // A data é calculada no instante da cópia.
+    try {
+      await navigator.clipboard.writeText(texto);
+      const original = botao.textContent;
+      botao.textContent = "✓ Citação copiada";
+      setTimeout(() => botao.textContent = original, 1800);
+    } catch (erro) {
+      const campo = document.createElement("textarea");
+      campo.value = texto;
+      document.body.appendChild(campo);
+      campo.select();
+      document.execCommand("copy");
+      campo.remove();
+      botao.textContent = "✓ Citação copiada";
+      setTimeout(() => botao.textContent = "Copiar citação ABNT", 1800);
+    }
+  }
+
   function renderizarLista(lista) {
     conteudo.innerHTML = "";
-
     if (lista.length === 0) {
       conteudo.innerHTML = `<p class="vazio">Nenhum trabalho encontrado. ${todosTrabalhos.length > 0 ? 'Tente outro termo de busca ou categoria.' : 'Envie arquivos .pdf, .doc ou .docx para o repositório e eles aparecerão aqui!'}</p>`;
       return;
     }
 
+    const tituloSecao = document.createElement("h2");
+    tituloSecao.className = "secao-acervo-titulo";
+    tituloSecao.textContent = "Trabalhos publicados";
+    conteudo.appendChild(tituloSecao);
+
     const grade = document.createElement("div");
     grade.className = "grade-trabalhos";
 
     lista.forEach(t => {
-      const card = document.createElement("div");
+      const card = document.createElement("article");
       card.className = `card-trabalho ${t.tipo === 'word' ? 'word' : ''}`;
-      card.tabIndex = 0;
-      card.setAttribute("role", "button");
-      card.title = `Abrir: ${t.titulo}`;
-
-      const ehPdf = t.tipo === "pdf";
-      const ehWord = t.tipo === "word";
-
-      card.innerHTML = `
-        <div class="preview-pdf ${ehWord ? 'preview-word' : ''}" data-url="${ehPdf ? t.rawUrl : ''}">
-          ${ehPdf
-            ? `<div style="text-align:center;color:var(--texto-suave);"><span style="font-size:2rem;">📄</span><br>Carregando pré-visualização…</div>`
-            : ehWord
-              ? `<span class="icone-word">📘</span><span class="texto-preview-word">Documento Word<br>Abre direto para visualização</span>`
-              : `<span style="font-size:2rem;">📎</span>`
-          }
+      const tipoLabel = t.tipo === "pdf" ? "PDF" : t.tipo === "word" ? "Word" : "Arquivo";
+      const info = document.createElement("div");
+      info.className = "info-card";
+      info.innerHTML = `
+        <div class="etiquetas-card">
+          <span class="tipo-arquivo ${t.tipo}">${tipoLabel}</span>
+          <span class="tag-categoria">${t.categoria}</span>
         </div>
-        <div class="info-card">
-          <div class="etiquetas-card">
-            <span class="tipo-arquivo ${t.tipo}">${ehPdf ? 'PDF' : ehWord ? 'Word' : 'Arquivo'}</span>
-            <span class="tag-categoria">${t.categoria}</span>
-          </div>
-          <h3 class="titulo-card">${t.titulo}</h3>
-          <div class="meta-card">
-            ${t.ano ? `<span class="tag-ano">${t.ano}</span>` : "<span></span>"}
-            <span class="abrir-direto">Abre direto ↗</span>
-          </div>
+        <h3 class="titulo-card"></h3>
+        <div class="meta-card">
+          ${t.ano ? `<span class="tag-ano">${t.ano}</span>` : "<span></span>"}
+          <span class="abrir-direto">Disponível para consulta</span>
         </div>
+        <div class="acoes-trabalho">
+          <button type="button" class="acao-trabalho principal">Abrir trabalho ↗</button>
+          <a class="acao-trabalho" href="${t.rawUrl}" download>Baixar arquivo</a>
+          <button type="button" class="acao-trabalho copiar">Copiar citação ABNT</button>
+        </div>
+        <div class="citacao-trabalho"><span class="citacao-legenda">Referência para citação (ABNT)</span><span class="texto-citacao"></span></div>
       `;
-
-      card.addEventListener("click", () => abrirDocumento(t));
-      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirDocumento(t); } });
-
+      info.querySelector(".titulo-card").textContent = t.titulo;
+      info.querySelector(".texto-citacao").textContent = gerarCitacao(t);
+      info.querySelector(".principal").addEventListener("click", () => abrirDocumento(t));
+      info.querySelector(".copiar").addEventListener("click", e => copiarCitacao(t, e.currentTarget));
+      card.appendChild(info);
       grade.appendChild(card);
-
-      if (ehPdf) {
-        setTimeout(() => {
-          const previewEl = card.querySelector(".preview-pdf");
-          if (previewEl && previewEl.dataset.url) {
-            renderizarPrimeiraPagina(previewEl.dataset.url, previewEl);
-          }
-        }, 50);
-      }
     });
-
     conteudo.appendChild(grade);
   }
 
@@ -845,6 +877,12 @@
     }
 
     todosTrabalhos = trabalhos;
+    listaTrabalhosEl.innerHTML = "";
+    trabalhos.forEach(t => {
+      const opcao = document.createElement("option");
+      opcao.value = t.titulo;
+      listaTrabalhosEl.appendChild(opcao);
+    });
     contadorEl.textContent = `${trabalhos.length} trabalho${trabalhos.length !== 1 ? 's' : ''}`;
     montarFiltrosCategoria(trabalhos);
     renderizarLista(trabalhos);
@@ -852,8 +890,8 @@
     busca.addEventListener("input", aplicarFiltros);
   }
 
-  document.addEventListener("DOMContentLoaded", montarSite);
-  montarSite();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montarSite, { once: true });
+  else montarSite();
 </script>
 
 </body>
