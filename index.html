@@ -4,190 +4,242 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Acervo Acadêmico — Ciências da Natureza | UFPA</title>
-<meta name="description" content="Repositório de trabalhos acadêmicos da Licenciatura em Ciências Naturais — UFPA, Cametá/PA.">
+<meta name="description" content="Repositório de trabalhos acadêmicos da Licenciatura em Ciências Naturais — UFPA, Cametá/PA. Leitura e citação no padrão ABNT.">
 <meta name="google-site-verification" content="UyjZjEd75GsXWywR0qyGs2EjP7aeQKqI5uPj18dZ_DE" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <style>
   :root {
+    --verde-profundo: #1B4220;
     --verde-escuro: #2C5F2D;
     --verde-medio: #4A7C23;
     --verde-claro: #74A942;
     --verde-suave: #90B77D;
-    --verde-fundo: #F0F8E8;
-    --azul-laboratorio: #2A76B5;
+    --verde-fundo: #F4F7F1;
+    --azul: #2A76B5;
     --azul-word: #2B579A;
     --azul-claro: #54A0E4;
-    --azul-suave: #B8D4E8;
-    --folha-clara: #E2EFDB;
-    --texto-escuro: #1E2E1F;
-    --texto-suave: #4F6651;
-    --borda: #C8D8BC;
-    --sombra: rgba(44, 95, 45, 0.12);
-    --sombra-forte: rgba(44, 95, 45, 0.18);
-    --raio: 14px;
-    --raio-pequeno: 10px;
+    --texto: #1B2A1D;
+    --texto-suave: #55695A;
+    --borda: #DCE5D4;
+    --borda-forte: #C3D2B8;
+    --branco: #fff;
+    --sombra: 0 1px 2px rgba(27, 66, 32, 0.06), 0 4px 14px rgba(27, 66, 32, 0.07);
+    --sombra-forte: 0 2px 4px rgba(27, 66, 32, 0.08), 0 14px 32px rgba(27, 66, 32, 0.14);
+    --fonte-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --fonte-titulo: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --largura: 960px;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
 
   body {
-    background: linear-gradient(135deg, var(--verde-fundo) 0%, #E6F2DD 100%);
-    color: var(--texto-escuro);
-    font-family: 'Segoe UI', system-ui, -apple-system, 'Palatino Linotype', Georgia, serif;
+    background: var(--verde-fundo);
+    color: var(--texto);
+    font-family: var(--fonte-texto);
     line-height: 1.6;
-    background-image:
-      radial-gradient(circle at 1px 1px, rgba(74, 124, 35, 0.05) 1px, transparent 0),
-      url("data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg opacity='0.16' stroke='%234A7C23'%3E%3Cpath d='M40 30c-6 10-16 16-16 28 0 12 10 18 16 28 6-10 16-16 16-28 0-12-10-18-16-28z' fill='none' stroke-width='1.3'/%3E%3Cpath d='M40 46v40' stroke-width='1'/%3E%3C/g%3E%3Cg opacity='0.15' stroke='%232A76B5' transform='translate(150,15)'%3E%3Cellipse cx='30' cy='30' rx='28' ry='11' fill='none' stroke-width='1.3'/%3E%3Cellipse cx='30' cy='30' rx='28' ry='11' fill='none' stroke-width='1.3' transform='rotate(60 30 30)'/%3E%3Cellipse cx='30' cy='30' rx='28' ry='11' fill='none' stroke-width='1.3' transform='rotate(120 30 30)'/%3E%3Ccircle cx='30' cy='30' r='3' fill='%232A76B5' stroke='none'/%3E%3C/g%3E%3Cg opacity='0.16' stroke='%234A7C23' transform='translate(20,150)'%3E%3Cpath d='M15 5h20v20l14 30a8 8 0 01-7 12H8a8 8 0 01-7-12l14-30z' fill='none' stroke-width='1.3'/%3E%3Cline x1='12' y1='5' x2='38' y2='5' stroke-width='1.3'/%3E%3C/g%3E%3Cg opacity='0.15' stroke='%232A76B5' transform='translate(150,150)'%3E%3Cpath d='M10 10 C 30 25, 10 45, 30 60' fill='none' stroke-width='1.3'/%3E%3Cpath d='M30 10 C 10 25, 30 45, 10 60' fill='none' stroke-width='1.3'/%3E%3Cline x1='13' y1='16' x2='27' y2='16' stroke-width='1'/%3E%3Cline x1='13' y1='30' x2='27' y2='30' stroke-width='1'/%3E%3Cline x1='13' y1='44' x2='27' y2='44' stroke-width='1'/%3E%3Cline x1='13' y1='54' x2='27' y2='54' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 24px 24px, 240px 240px;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
 
-  /* ===== Cabeçalho ===== */
-  header {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 2.5rem 1.5rem 1.5rem;
-    animation: entradaSuave 0.8s ease-out;
-  }
+  a { color: inherit; }
+  button { font-family: inherit; }
 
-  @keyframes entradaSuave {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .marca {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    margin-bottom: 1.5rem;
-    padding-bottom: 1.2rem;
-    border-bottom: 2px solid var(--borda);
-  }
-
-  .logo-container {
-    width: 130px;
-    height: 130px;
-    flex-shrink: 0;
-    background: #fff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px var(--sombra);
-    padding: 4px;
+  /* ===== Topo institucional ===== */
+  .topo {
+    position: relative;
+    color: #fff;
+    background:
+      radial-gradient(1200px 400px at 85% -10%, rgba(84, 160, 228, 0.35), transparent 60%),
+      radial-gradient(900px 380px at 0% 110%, rgba(116, 169, 66, 0.35), transparent 60%),
+      linear-gradient(135deg, var(--verde-profundo) 0%, var(--verde-escuro) 100%);
     overflow: hidden;
   }
 
-  .logo-svg { width: 100%; height: 100%; object-fit: contain; }
+  .topo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1px, transparent 0);
+    background-size: 22px 22px;
+    pointer-events: none;
+  }
 
-  .logo-ufpa {
-    width: 130px;
-    height: 130px;
+  .topo-interno {
+    position: relative;
+    z-index: 1;
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 1.6rem 1.5rem 3.2rem;
+  }
+
+  .instituicao {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.3rem;
+    margin-bottom: 2.4rem;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .selo {
+    width: 64px;
+    height: 64px;
     flex-shrink: 0;
-    object-fit: contain;
-    margin-left: auto;
+    background: #fff;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
   }
 
-  .marca-texto {
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    color: var(--texto-suave);
+  .selo img { width: 100%; height: 100%; object-fit: contain; }
+
+  .instituicao-texto {
+    font-size: 0.74rem;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    line-height: 1.4;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.78);
   }
 
-  .marca-texto strong {
+  .instituicao-texto strong {
     display: block;
-    font-size: 1.15rem;
-    color: var(--verde-escuro);
-    font-weight: 700;
+    font-family: var(--fonte-titulo);
+    font-size: 1.12rem;
+    letter-spacing: 0.01em;
     text-transform: none;
+    color: #fff;
+    font-weight: 600;
   }
 
-  header h1 {
-    font-size: 2.5rem;
+  .instituicao .selo:last-child { margin-left: auto; }
+
+  .selo-rotulo {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #CFE8B8;
+    margin-bottom: 0.7rem;
+  }
+
+  .topo h1 {
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.1rem, 5.2vw, 3.1rem);
     font-weight: 700;
-    margin: 0 0 0.4rem;
-    background: linear-gradient(90deg, var(--verde-escuro) 0%, var(--azul-laboratorio) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1.2;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.9rem;
   }
 
-  header .curso {
-    color: var(--azul-laboratorio);
-    font-size: 1.05rem;
-    font-weight: 500;
-    margin-bottom: 0.8rem;
-  }
-
-  header .desc {
-    color: var(--texto-suave);
-    max-width: 62ch;
-    font-size: 0.95rem;
+  .topo .descricao {
+    max-width: 60ch;
+    font-size: 1.02rem;
     line-height: 1.7;
+    color: rgba(255,255,255,0.86);
   }
 
-  /* ===== Barra fixa: busca + índice de trabalhos ===== */
+  .estatisticas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.2rem;
+    margin-top: 2rem;
+  }
+
+  .estatistica strong {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .estatistica span {
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* ===== Barra de busca e índice ===== */
   .barra-fixa {
     position: sticky;
     top: 0;
-    z-index: 10;
-    background: rgba(240, 248, 232, 0.94);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    padding: 0.9rem 0 0.8rem;
+    z-index: 20;
+    background: rgba(244, 247, 241, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--borda);
-    box-shadow: 0 4px 16px rgba(44, 95, 45, 0.06);
+    box-shadow: 0 6px 18px rgba(27, 66, 32, 0.05);
   }
 
-  .cabecalho-acoes { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+  .barra-interna {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 0.85rem 1.5rem 0.55rem;
+  }
+
+  .campo-busca { position: relative; }
+
+  .campo-busca svg {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--texto-suave);
+    pointer-events: none;
+  }
 
   .barra-busca {
     width: 100%;
-    padding: 0.8rem 1.2rem;
-    border: 2px solid var(--borda);
-    border-radius: var(--raio);
+    padding: 0.8rem 1.1rem 0.8rem 2.8rem;
+    border: 1.5px solid var(--borda-forte);
+    border-radius: 12px;
     background: #fff;
-    color: var(--texto-escuro);
-    font-size: 1rem;
+    color: var(--texto);
+    font-size: 0.97rem;
     outline: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px var(--sombra);
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
 
-  .barra-busca::placeholder { color: var(--texto-suave); }
+  .barra-busca::placeholder { color: #7D8F80; }
+
   .barra-busca:focus {
-    border-color: var(--verde-claro);
-    box-shadow: 0 0 0 4px rgba(116, 169, 66, 0.15), 0 4px 16px var(--sombra);
+    border-color: var(--verde-medio);
+    box-shadow: 0 0 0 4px rgba(116, 169, 66, 0.18);
   }
 
   .linha-indice {
     display: flex;
     align-items: center;
-    gap: 0.7rem;
-    margin-top: 0.7rem;
+    gap: 0.8rem;
+    margin-top: 0.6rem;
   }
 
   .rotulo-indice {
     flex-shrink: 0;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--verde-escuro);
   }
 
-  /* Índice rolável na horizontal: cabe qualquer quantidade de trabalhos sem crescer a barra */
   .indice-trabalhos {
     display: flex;
-    gap: 0.5rem;
+    gap: 0.45rem;
     overflow-x: auto;
-    padding: 0.2rem 0.1rem 0.4rem;
+    padding: 0.15rem 0.1rem 0.45rem;
     scroll-snap-type: x proximity;
     scrollbar-width: thin;
     scrollbar-color: var(--verde-suave) transparent;
@@ -197,309 +249,331 @@
 
   .chip-trabalho {
     flex-shrink: 0;
-    max-width: 240px;
+    max-width: 230px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    border: 2px solid var(--borda);
+    border: 1.5px solid var(--borda-forte);
     background: #fff;
     color: var(--texto-suave);
-    padding: 0.38rem 0.9rem;
-    border-radius: 24px;
-    font-size: 0.8rem;
-    font-weight: 600;
+    padding: 0.32rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
     scroll-snap-align: start;
-    font-family: inherit;
   }
 
   .chip-trabalho:hover,
   .chip-trabalho:focus-visible {
-    border-color: var(--verde-claro);
+    border-color: var(--verde-medio);
     color: var(--verde-escuro);
     outline: none;
   }
 
   .chip-trabalho.ativo {
-    background: linear-gradient(135deg, var(--verde-medio) 0%, var(--azul-laboratorio) 100%);
-    border-color: transparent;
+    background: var(--verde-escuro);
+    border-color: var(--verde-escuro);
     color: #fff;
-    box-shadow: 0 3px 10px var(--sombra);
-  }
-
-  .resumo-acervo { margin-top: 0.3rem; }
-
-  .contador {
-    display: inline-block;
-    font-size: 0.82rem;
-    color: var(--verde-escuro);
-    background: linear-gradient(135deg, var(--folha-clara) 0%, var(--verde-suave) 100%);
-    padding: 0.3rem 0.8rem;
-    border-radius: 24px;
     font-weight: 600;
-    box-shadow: 0 2px 6px var(--sombra);
   }
 
-  /* ===== Lista de trabalhos ===== */
+  /* ===== Lista ===== */
   main {
-    max-width: 900px;
+    max-width: var(--largura);
     margin: 0 auto;
-    padding: 1.5rem 1.5rem 6rem;
-    animation: conteudoAparece 0.8s ease-out 0.2s both;
+    padding: 1.6rem 1.5rem 5rem;
   }
 
-  @keyframes conteudoAparece {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .grade-trabalhos {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.4rem;
-    align-items: stretch;
-  }
-
-  .card-trabalho {
-    background: #fff;
-    border-radius: var(--raio);
-    border-left: 4px solid var(--verde-suave);
-    box-shadow: 0 3px 12px var(--sombra);
-    overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  .cabecalho-lista {
     display: flex;
-    flex-direction: column;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
   }
 
-  .card-trabalho:hover {
-    transform: translateY(-4px);
-    border-left-color: var(--azul-laboratorio);
-    box-shadow: 0 10px 28px var(--sombra-forte);
+  .cabecalho-lista h2 {
+    font-family: var(--fonte-titulo);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--verde-profundo);
   }
 
-  .card-trabalho.word { border-left-color: var(--azul-word); }
+  .resultado { font-size: 0.82rem; color: var(--texto-suave); }
 
-  .card-trabalho.destaque {
-    animation: destacar 1.6s ease-out;
+  .lista-trabalhos { display: flex; flex-direction: column; gap: 1.1rem; }
+
+  .trabalho {
+    display: grid;
+    grid-template-columns: 136px 1fr;
+    gap: 1.5rem;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 1.15rem;
+    box-shadow: var(--sombra);
+    transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
   }
+
+  .trabalho:hover {
+    box-shadow: var(--sombra-forte);
+    border-color: var(--borda-forte);
+    transform: translateY(-2px);
+  }
+
+  .trabalho.destaque { animation: destacar 1.8s ease-out; }
 
   @keyframes destacar {
-    0%, 60% { box-shadow: 0 0 0 4px rgba(42, 118, 181, 0.45), 0 10px 28px var(--sombra-forte); }
-    100% { box-shadow: 0 3px 12px var(--sombra); }
+    0%, 55% { box-shadow: 0 0 0 4px rgba(42, 118, 181, 0.4), var(--sombra-forte); }
+    100% { box-shadow: var(--sombra); }
   }
 
-  .card-abrir {
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-    outline: none;
-  }
-
-  .card-abrir:focus-visible { box-shadow: inset 0 0 0 3px var(--azul-claro); }
-
-  .preview-pdf {
-    width: 100%;
-    height: 190px;
-    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  .capa {
+    width: 136px;
+    aspect-ratio: 3 / 4;
+    border: 1px solid var(--borda-forte);
+    border-radius: 6px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f7f7f7, #e9ece6);
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    border-bottom: 1px solid var(--borda);
-    position: relative;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(27, 66, 32, 0.14);
+    transition: transform 0.25s ease;
+    outline: none;
   }
 
-  .preview-pdf canvas { max-width: 100%; height: auto; }
+  .trabalho:hover .capa { transform: scale(1.03) rotate(-0.6deg); }
+  .capa:focus-visible { box-shadow: 0 0 0 3px var(--azul-claro); }
 
-  .preview-word {
-    background: linear-gradient(135deg, #E8F0FA 0%, #D4E3F7 100%);
+  .capa canvas { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+  .capa.word {
+    background: linear-gradient(160deg, #E8F0FA, #C9DBF3);
     flex-direction: column;
-    gap: 0.7rem;
-  }
-
-  .icone-word { font-size: 3.6rem; filter: drop-shadow(0 2px 4px rgba(43, 87, 154, 0.3)); }
-
-  .texto-preview-word {
+    gap: 0.4rem;
     color: var(--azul-word);
-    font-weight: 600;
-    font-size: 0.88rem;
-    text-align: center;
-    padding: 0 1rem;
-  }
-
-  .aviso-preview { text-align: center; color: var(--texto-suave); font-size: 0.85rem; }
-  .aviso-preview span { font-size: 2.2rem; }
-
-  .info-card { padding: 1.1rem 1.2rem 0.9rem; flex: 1; display: flex; flex-direction: column; }
-
-  .etiquetas-card { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
-
-  .tipo-arquivo {
-    display: inline-block;
-    font-size: 0.72rem;
-    padding: 0.22rem 0.55rem;
-    border-radius: 6px;
     font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
   }
 
-  .tipo-arquivo.pdf { background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%); color: #DC2626; }
-  .tipo-arquivo.word { background: linear-gradient(135deg, #E8F0FA 0%, #BFD4F2 100%); color: var(--azul-word); }
-  .tipo-arquivo.outro { background: var(--folha-clara); color: var(--verde-escuro); }
+  .capa.word svg { width: 42px; height: 42px; }
 
-  .tag-ano {
-    background: linear-gradient(135deg, var(--azul-suave) 0%, var(--azul-claro) 100%);
-    color: var(--azul-laboratorio);
+  .capa-aviso {
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 0.68rem;
+    padding: 0.5rem;
+  }
+
+  .conteudo-trabalho { display: flex; flex-direction: column; min-width: 0; }
+
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.55rem; }
+
+  .etiqueta {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     padding: 0.2rem 0.55rem;
     border-radius: 6px;
-    font-weight: 700;
-    font-size: 0.72rem;
   }
 
-  .titulo-card {
-    font-size: 1rem;
+  .etiqueta.pdf { background: #FDEBEB; color: #C62828; }
+  .etiqueta.word { background: #E6EEFA; color: var(--azul-word); }
+  .etiqueta.outro { background: #E8F1E0; color: var(--verde-escuro); }
+  .etiqueta.ano { background: #E3F0FA; color: var(--azul); }
+
+  .titulo-trabalho {
+    font-family: var(--fonte-titulo);
+    font-size: 1.28rem;
     font-weight: 600;
-    color: var(--texto-escuro);
-    margin-bottom: 0.6rem;
-    line-height: 1.4;
-    flex: 1;
-  }
-
-  .abrir-direto { color: var(--azul-laboratorio); font-weight: 600; font-size: 0.78rem; }
-
-  /* ===== Citação ABNT ===== */
-  .citacao {
-    border-top: 1px dashed var(--borda);
-    background: #FAFDF6;
-    padding: 0.85rem 1.2rem 1rem;
-  }
-
-  .citacao-topo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-    margin-bottom: 0.45rem;
-  }
-
-  .citacao-rotulo {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--verde-escuro);
-  }
-
-  .botao-copiar {
-    font-family: inherit;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 0.28rem 0.7rem;
-    border-radius: 8px;
-    border: 1px solid var(--borda);
-    background: #fff;
-    color: var(--azul-laboratorio);
+    line-height: 1.3;
+    color: var(--verde-profundo);
+    margin-bottom: 0.4rem;
     cursor: pointer;
-    transition: all 0.15s ease;
-    white-space: nowrap;
-  }
-
-  .botao-copiar:hover { border-color: var(--azul-laboratorio); }
-  .botao-copiar.copiado { background: var(--verde-medio); border-color: var(--verde-medio); color: #fff; }
-
-  .citacao-texto {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 0.8rem;
-    line-height: 1.55;
-    color: var(--texto-escuro);
-    text-align: left;
     overflow-wrap: anywhere;
   }
 
-  .vazio, .carregando {
-    color: var(--texto-suave);
-    font-size: 1.05rem;
-    padding: 4rem 2rem;
-    text-align: center;
-    border: 2px dashed var(--borda);
-    border-radius: var(--raio);
-    background: rgba(255,255,255,0.7);
-  }
+  .titulo-trabalho:hover { color: var(--azul); }
 
-  .carregando::before {
-    content: "🧪";
-    display: block;
-    font-size: 2.5rem;
+  .autoria {
+    font-size: 0.86rem;
+    color: var(--texto-suave);
+    line-height: 1.5;
     margin-bottom: 1rem;
-    animation: pulse 1.5s infinite;
   }
 
-  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+  .autoria strong { color: var(--texto); font-weight: 600; }
 
-  footer {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem 3rem;
-    color: var(--texto-suave);
-    font-size: 0.88rem;
-    border-top: 2px solid var(--borda);
+  .acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.6rem 1.05rem;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.18s ease;
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .botao svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .botao.primario {
+    background: linear-gradient(135deg, var(--verde-escuro), var(--verde-medio));
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(44, 95, 45, 0.25);
+  }
+
+  .botao.primario:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(44, 95, 45, 0.3); }
+
+  .botao.secundario {
+    background: #fff;
+    border-color: var(--borda-forte);
+    color: var(--verde-escuro);
+  }
+
+  .botao.secundario:hover { border-color: var(--azul); color: var(--azul); }
+
+  .botao.copiado { background: var(--verde-escuro); border-color: var(--verde-escuro); color: #fff; }
+
+  .botao:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 2px; }
+
+  /* ===== Carregamento e vazio ===== */
+  .esqueleto {
+    display: grid;
+    grid-template-columns: 136px 1fr;
+    gap: 1.5rem;
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 1.15rem;
+  }
+
+  .esqueleto .bloco {
+    background: linear-gradient(90deg, #EDF2E8 25%, #F8FBF5 50%, #EDF2E8 75%);
+    background-size: 200% 100%;
+    animation: brilho 1.4s infinite;
+    border-radius: 6px;
+  }
+
+  .esqueleto .capa-esq { aspect-ratio: 3 / 4; }
+  .esqueleto .linha-esq { height: 14px; margin-bottom: 0.7rem; }
+  .esqueleto .linha-esq.longa { width: 80%; height: 20px; }
+  .esqueleto .linha-esq.curta { width: 40%; }
+
+  @keyframes brilho { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+  .vazio {
     text-align: center;
-    background: rgba(255,255,255,0.5);
-    margin-top: 2rem;
-    border-radius: var(--raio) var(--raio) 0 0;
+    padding: 3.5rem 1.5rem;
+    color: var(--texto-suave);
+    background: #fff;
+    border: 1.5px dashed var(--borda-forte);
+    border-radius: 14px;
   }
 
-  footer strong { color: var(--verde-escuro); }
-  footer .assinatura { margin-top: 1.2rem; font-size: 0.85rem; }
+  .vazio strong { display: block; font-family: var(--fonte-titulo); font-size: 1.2rem; color: var(--verde-profundo); margin-bottom: 0.3rem; }
+
+  /* ===== Rodapé ===== */
+  footer {
+    background: var(--verde-profundo);
+    color: rgba(255,255,255,0.82);
+    font-size: 0.86rem;
+  }
+
+  .rodape-interno {
+    max-width: var(--largura);
+    margin: 0 auto;
+    padding: 2.2rem 1.5rem 2.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    justify-content: space-between;
+  }
+
+  footer strong { color: #fff; font-family: var(--fonte-titulo); font-size: 1.02rem; font-weight: 600; display: block; margin-bottom: 0.3rem; }
+  footer .direitos { margin-top: 0.8rem; font-size: 0.78rem; color: rgba(255,255,255,0.6); letter-spacing: 0.03em; }
+  footer a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.35); }
+  footer a:hover { border-bottom-color: #fff; color: #fff; }
+
+  /* ===== Aviso de cópia ===== */
+  .aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 1.6rem;
+    transform: translate(-50%, 24px);
+    opacity: 0;
+    pointer-events: none;
+    background: var(--verde-profundo);
+    color: #fff;
+    padding: 0.75rem 1.3rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 200;
+    max-width: calc(100vw - 2rem);
+    text-align: center;
+  }
+
+  .aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
 
   /* ===== Modal (documentos Word) ===== */
   .overlay-modal {
     position: fixed;
     inset: 0;
-    background: rgba(30, 46, 31, 0.55);
-    backdrop-filter: blur(3px);
+    background: rgba(20, 36, 22, 0.6);
+    backdrop-filter: blur(4px);
     display: none;
     align-items: center;
     justify-content: center;
     z-index: 100;
     padding: 1.2rem;
-    animation: fadeInOverlay 0.2s ease-out;
   }
 
-  .overlay-modal.aberto { display: flex; }
+  .overlay-modal.aberto { display: flex; animation: aparecer 0.2s ease-out; }
 
-  @keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
 
   .caixa-modal {
     background: #fff;
-    border-radius: var(--raio);
+    border-radius: 16px;
     width: 100%;
-    max-width: 820px;
+    max-width: 840px;
     height: 88vh;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    animation: subirModal 0.25s ease-out;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.35);
   }
-
-  @keyframes subirModal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
   .cabecalho-modal {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1rem 1.3rem;
+    padding: 0.95rem 1.3rem;
     border-bottom: 1px solid var(--borda);
     background: var(--verde-fundo);
   }
 
   .titulo-modal {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--verde-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--verde-profundo);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -514,45 +588,42 @@
     padding: 0.45rem 0.85rem;
     border-radius: 8px;
     background: #fff;
-    color: var(--azul-laboratorio);
-    border: 1px solid var(--borda);
-    transition: all 0.15s ease;
+    color: var(--azul);
+    border: 1px solid var(--borda-forte);
     white-space: nowrap;
   }
 
-  .botao-modal:hover { border-color: var(--azul-laboratorio); }
+  .botao-modal:hover { border-color: var(--azul); }
 
   .fechar-modal {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    border: none;
+    border: 1px solid var(--borda-forte);
     background: #fff;
-    color: var(--texto-escuro);
-    font-size: 1.1rem;
+    color: var(--texto);
+    font-size: 1rem;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 6px var(--sombra);
     flex-shrink: 0;
   }
 
-  .fechar-modal:hover { background: #FEE2E2; color: #DC2626; }
+  .fechar-modal:hover { background: #FDEBEB; color: #C62828; border-color: #F3B8B8; }
 
-  .corpo-modal { flex: 1; overflow-y: auto; background: #F7F9F5; }
-  .corpo-modal iframe { width: 100%; height: 100%; border: none; }
+  .corpo-modal { flex: 1; overflow-y: auto; background: #EEF2EA; }
 
   .conteudo-docx {
     background: #fff;
     max-width: 700px;
     margin: 1.5rem auto;
-    padding: 2.2rem 2.5rem;
-    box-shadow: 0 2px 12px var(--sombra);
+    padding: 2.4rem 2.6rem;
+    box-shadow: var(--sombra);
     border-radius: 6px;
-    font-family: 'Segoe UI', Georgia, serif;
+    font-family: Georgia, 'Times New Roman', serif;
     color: #222;
-    line-height: 1.7;
+    line-height: 1.75;
   }
 
   .conteudo-docx img { max-width: 100%; height: auto; }
@@ -576,63 +647,88 @@
   }
 
   @media (max-width: 640px) {
-    header { padding: 1.8rem 1.25rem 1.2rem; }
-    header h1 { font-size: 1.8rem; }
-    .marca { flex-direction: column; text-align: center; gap: 0.7rem; }
-    .logo-ufpa { margin-left: 0; }
-    .cabecalho-acoes { padding: 0 1.25rem; }
+    .topo-interno { padding: 1.2rem 1.25rem 2.4rem; }
+    .instituicao { margin-bottom: 1.8rem; }
+    .selo { width: 54px; height: 54px; }
+    .instituicao-texto { font-size: 0.66rem; }
+    .instituicao-texto strong { font-size: 1rem; }
+    .estatisticas { gap: 1.6rem; }
+    .barra-interna { padding: 0.75rem 1.25rem 0.45rem; }
     .rotulo-indice { display: none; }
-    main { padding: 1.2rem 1.25rem 4rem; }
-    .grade-trabalhos { grid-template-columns: 1fr; }
-    .caixa-modal { height: 92vh; }
+    main { padding: 1.3rem 1.25rem 4rem; }
+    .trabalho, .esqueleto { grid-template-columns: 92px 1fr; gap: 1rem; padding: 0.95rem; }
+    .capa { width: 92px; }
+    .titulo-trabalho { font-size: 1.08rem; }
+    .autoria { font-size: 0.8rem; margin-bottom: 0.8rem; }
+    .botao { padding: 0.55rem 0.85rem; font-size: 0.8rem; }
+    .caixa-modal { height: 92vh; border-radius: 12px; }
     .conteudo-docx { padding: 1.4rem 1.3rem; margin: 0.8rem; }
-    .titulo-modal { font-size: 0.9rem; }
+    .titulo-modal { font-size: 0.92rem; }
     .botao-modal { padding: 0.4rem 0.6rem; font-size: 0.75rem; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="marca">
-    <div class="logo-container">
-      <img src="logo-ciencias-natureza.webp" alt="Logo Ciências da Natureza" class="logo-svg">
+<header class="topo">
+  <div class="topo-interno">
+    <div class="instituicao">
+      <div class="selo"><img src="logo-ciencias-natureza.webp" alt="Logo Ciências da Natureza"></div>
+      <div class="instituicao-texto">
+        Universidade Federal do Pará
+        <strong>Licenciatura em Ciências Naturais</strong>
+        Campus Universitário do Tocantins-Cametá
+      </div>
+      <div class="selo"><img src="brasao-ufpa.jpg" alt="Brasão da UFPA"></div>
     </div>
-    <div class="marca-texto">
-      Universidade Federal do Pará
-      <strong>Ciências da Natureza</strong>
-      Licenciatura
+
+    <span class="selo-rotulo">Repositório acadêmico</span>
+    <h1>Acervo Acadêmico</h1>
+    <p class="descricao">Relatórios, relatos de experiência, estágios supervisionados e demais produções da Licenciatura em Ciências Naturais, disponíveis para leitura e citação no padrão ABNT.</p>
+
+    <div class="estatisticas">
+      <div class="estatistica"><strong id="stat-total">—</strong><span>Trabalhos</span></div>
+      <div class="estatistica"><strong id="stat-anos">—</strong><span>Período</span></div>
     </div>
-    <img src="brasao-ufpa.jpg" alt="Brasão da UFPA" class="logo-ufpa">
   </div>
-  <h1>Acervo Acadêmico</h1>
-  <p class="curso">Repositório de Trabalhos — Estágio Supervisionado e Produções Acadêmicas</p>
-  <p class="desc">Cada trabalho publicado aparece automaticamente no índice abaixo, com a referência pronta no padrão ABNT para você copiar e citar.</p>
 </header>
 
 <div class="barra-fixa" id="barra-fixa">
-  <div class="cabecalho-acoes">
-    <input type="search" class="barra-busca" id="busca" placeholder="🔍 Buscar trabalho por nome ou ano…" aria-label="Buscar trabalhos">
-    <div class="linha-indice">
-      <span class="rotulo-indice">Trabalhos</span>
-      <nav class="indice-trabalhos" id="indice-trabalhos" aria-label="Índice de trabalhos"></nav>
+  <div class="barra-interna">
+    <div class="campo-busca">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" class="barra-busca" id="busca" placeholder="Buscar trabalho por título ou ano…" aria-label="Buscar trabalhos">
     </div>
-    <div class="resumo-acervo">
-      <span class="contador" id="contador-total">0 trabalhos</span>
+    <div class="linha-indice">
+      <span class="rotulo-indice">Índice</span>
+      <nav class="indice-trabalhos" id="indice-trabalhos" aria-label="Índice de trabalhos"></nav>
     </div>
   </div>
 </div>
 
-<main id="conteudo"></main>
+<main>
+  <div class="cabecalho-lista">
+    <h2>Trabalhos publicados</h2>
+    <span class="resultado" id="resultado" aria-live="polite"></span>
+  </div>
+  <div id="conteudo"></div>
+</main>
 
 <footer>
-  <strong>Acervo Acadêmico — Ciências da Natureza | UFPA</strong><br>
-  Trabalhos de Licenciatura em Ciências Naturais — Cametá/PA
-  <p class="assinatura">
-    <strong style="letter-spacing:0.03em;">MENDES, 2026</strong><br>
-    gabigolgabriel421@gmail.com
-  </p>
+  <div class="rodape-interno">
+    <div>
+      <strong>Acervo Acadêmico — Ciências da Natureza | UFPA</strong>
+      Licenciatura em Ciências Naturais — Cametá/PA
+      <div class="direitos">MENDES, 2026</div>
+    </div>
+    <div>
+      <strong>Contato</strong>
+      <a href="mailto:gabigolgabriel421@gmail.com">gabigolgabriel421@gmail.com</a>
+    </div>
+  </div>
 </footer>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 
 <!-- Modal visualizador (documentos Word convertidos para HTML) -->
 <div class="overlay-modal" id="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="titulo-modal">
@@ -657,20 +753,29 @@
   const REPO_NOME = "meus-trabalhos";
   const BRANCHES_POSSIVEIS = ["main", "master"];
 
-  // Dados usados na citação ABNT de cada trabalho
+  // Dados usados na citação ABNT e na linha de autoria de cada trabalho
   const AUTOR_ABNT = "MENDES, Gabriel de Jesus Serrão";
+  const AUTOR_EXIBIDO = "Gabriel de Jesus Serrão Mendes";
   const TIPO_TRABALHO = "Trabalho acadêmico (Licenciatura em Ciências Naturais)";
   const INSTITUICAO_ABNT = "Faculdade de Ciências Naturais, Universidade Federal do Pará, Cametá";
+  const INSTITUICAO_EXIBIDA = "Universidade Federal do Pará · Cametá/PA";
 
   const PALAVRAS_MINUSCULAS = ["de", "da", "do", "das", "dos", "e", "em", "a", "o", "para", "com", "na", "no", "nas", "nos", "ao", "por"];
   const MESES_ABNT = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
+
+  const ICONE_LER = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>`;
+  const ICONE_CITAR = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>`;
+  const ICONE_WORD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5 10 17l1.5-3.5L13 17l1.5-4.5"/></svg>`;
 
   // ===== Elementos =====
   const conteudo = document.getElementById("conteudo");
   const busca = document.getElementById("busca");
   const barraFixa = document.getElementById("barra-fixa");
   const indiceEl = document.getElementById("indice-trabalhos");
-  const contadorEl = document.getElementById("contador-total");
+  const resultadoEl = document.getElementById("resultado");
+  const statTotal = document.getElementById("stat-total");
+  const statAnos = document.getElementById("stat-anos");
+  const avisoEl = document.getElementById("aviso");
   const overlayModal = document.getElementById("overlay-modal");
   const tituloModal = document.getElementById("titulo-modal");
   const corpoModal = document.getElementById("corpo-modal");
@@ -679,21 +784,24 @@
   const fecharModalBtn = document.getElementById("fechar-modal");
 
   let todosTrabalhos = [];
+  let temporizadorAviso = null;
 
   // ===== Utilitários =====
   function escaparHtml(texto) {
     return String(texto).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
+  function codificarCaminho(caminho) {
+    return caminho.split("/").map(encodeURIComponent).join("/");
+  }
+
   function getLinkRaw(branch, caminho) {
-    const caminhoCodificado = caminho.split("/").map(encodeURIComponent).join("/");
-    return `https://raw.githubusercontent.com/${REPO_USUARIO}/${REPO_NOME}/${branch}/${caminhoCodificado}`;
+    return `https://raw.githubusercontent.com/${REPO_USUARIO}/${REPO_NOME}/${branch}/${codificarCaminho(caminho)}`;
   }
 
   // Link "que abre, não baixa" — leva o PDF ao visualizador nativo do navegador/celular
   function getLinkVisualizar(branch, caminho) {
-    const caminhoCodificado = caminho.split("/").map(encodeURIComponent).join("/");
-    return `https://raw.githack.com/${REPO_USUARIO}/${REPO_NOME}/${branch}/${caminhoCodificado}`;
+    return `https://raw.githack.com/${REPO_USUARIO}/${REPO_NOME}/${branch}/${codificarCaminho(caminho)}`;
   }
 
   function formatarTitulo(caminho) {
@@ -724,29 +832,24 @@
     return "outro";
   }
 
-  // "Acesso em:" — data de hoje (quando a pessoa abre o site e copia a citação), no padrão ABNT
+  // Identificador estável (vem do nome do arquivo) — permite compartilhar o link direto para um trabalho (#id)
+  function gerarId(caminho) {
+    const base = caminho.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\.[^.]+$/, "");
+    return "t-" + base.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  // "Acesso em:" — data de hoje (quando a pessoa copia a citação), no padrão ABNT
   function dataAcessoABNT() {
     const hoje = new Date();
     return `${hoje.getDate()} ${MESES_ABNT[hoje.getMonth()]} ${hoje.getFullYear()}`;
   }
 
-  // Monta a referência ABNT (NBR 6023) do trabalho: versão com formatação (título em negrito) e versão em texto puro
+  // Referência ABNT (NBR 6023) em texto puro — o texto só aparece para quem cola, o site mostra apenas o botão
   function montarCitacao(t) {
     const ano = t.ano || "[s.d.]";
-    const acesso = dataAcessoABNT();
-    const link = t.rawUrl;
-
-    const html =
-      `${escaparHtml(AUTOR_ABNT)}. <strong>${escaparHtml(t.titulo)}</strong>. ${ano}. ` +
-      `${escaparHtml(TIPO_TRABALHO)} – ${escaparHtml(INSTITUICAO_ABNT)}, ${ano}. ` +
-      `Disponível em: ${escaparHtml(link)}. Acesso em: ${acesso}.`;
-
-    const texto =
-      `${AUTOR_ABNT}. ${t.titulo}. ${ano}. ` +
+    return `${AUTOR_ABNT}. ${t.titulo}. ${ano}. ` +
       `${TIPO_TRABALHO} – ${INSTITUICAO_ABNT}, ${ano}. ` +
-      `Disponível em: ${link}. Acesso em: ${acesso}.`;
-
-    return { html, texto };
+      `Disponível em: ${t.rawUrl}. Acesso em: ${dataAcessoABNT()}.`;
   }
 
   async function copiarTexto(texto) {
@@ -754,7 +857,6 @@
       await navigator.clipboard.writeText(texto);
       return true;
     } catch (e) {
-      // Plano B para navegadores sem permissão de área de transferência
       const area = document.createElement("textarea");
       area.value = texto;
       area.style.position = "fixed";
@@ -768,8 +870,15 @@
     }
   }
 
-  // ===== Pré-visualização de PDF (só carrega quando o card aparece na tela) =====
-  async function renderizarPrimeiraPagina(pdfUrl, elementoContainer) {
+  function mostrarAviso(mensagem) {
+    avisoEl.textContent = mensagem;
+    avisoEl.classList.add("visivel");
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(() => avisoEl.classList.remove("visivel"), 2400);
+  }
+
+  // ===== Capa do PDF (só carrega quando o trabalho aparece na tela) =====
+  async function renderizarPrimeiraPagina(pdfUrl, elemento) {
     try {
       const pdf = await pdfjsLib.getDocument({
         url: pdfUrl,
@@ -777,16 +886,16 @@
         cMapPacked: true,
       }).promise;
       const pagina = await pdf.getPage(1);
-      const viewport = pagina.getViewport({ scale: 1.5 });
+      const viewport = pagina.getViewport({ scale: 1.4 });
       const canvas = document.createElement("canvas");
       canvas.width = viewport.width;
       canvas.height = viewport.height;
       await pagina.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
-      elementoContainer.innerHTML = "";
-      elementoContainer.appendChild(canvas);
+      elemento.innerHTML = "";
+      elemento.appendChild(canvas);
     } catch (erro) {
       console.warn("Pré-visualização indisponível:", erro);
-      elementoContainer.innerHTML = `<div class="aviso-preview"><span>📄</span><br>Pré-visualização indisponível</div>`;
+      elemento.innerHTML = `<div class="capa-aviso">Pré-visualização indisponível</div>`;
     }
   }
 
@@ -810,8 +919,8 @@
     if (!Array.isArray(dados.tree)) return null;
     return dados.tree
       .filter(item => item.type === "blob" && /\.(pdf|docx?)$/i.test(item.path))
-      .map((item, i) => ({
-        id: `trabalho-${i}`,
+      .map(item => ({
+        id: gerarId(item.path),
         titulo: formatarTitulo(item.path),
         ano: extrairAno(item.path),
         tipo: getTipoArquivo(item.path),
@@ -835,7 +944,7 @@
     return [];
   }
 
-  // ===== Índice de trabalhos (substitui os filtros "Todos / Outros") =====
+  // ===== Índice de trabalhos =====
   function montarIndice(lista) {
     indiceEl.innerHTML = "";
     lista.forEach(t => {
@@ -845,12 +954,12 @@
       chip.dataset.alvo = t.id;
       chip.textContent = t.titulo;
       chip.title = t.titulo;
-      chip.addEventListener("click", () => irParaTrabalho(t.id));
+      chip.addEventListener("click", () => irParaTrabalho(t.id, true));
       indiceEl.appendChild(chip);
     });
   }
 
-  function irParaTrabalho(id) {
+  function irParaTrabalho(id, atualizarEndereco) {
     const card = document.getElementById(id);
     if (!card) return;
 
@@ -859,15 +968,17 @@
     window.scrollTo({ top: topo, behavior: "smooth" });
 
     card.classList.remove("destaque");
-    void card.offsetWidth; // reinicia a animação
+    void card.offsetWidth;
     card.classList.add("destaque");
 
     [...indiceEl.children].forEach(c => c.classList.toggle("ativo", c.dataset.alvo === id));
+    if (atualizarEndereco) {
+      try { history.replaceState(null, "", "#" + id); } catch (e) { /* ignora */ }
+    }
   }
 
-  // Marca no índice o trabalho que está na tela enquanto a pessoa rola
   function acompanharRolagem() {
-    const cards = [...document.querySelectorAll(".card-trabalho")];
+    const cards = [...document.querySelectorAll(".trabalho")];
     if (!cards.length) return;
     const linha = barraFixa.offsetHeight + window.innerHeight * 0.25;
     let atual = cards[0];
@@ -877,6 +988,11 @@
     [...indiceEl.children].forEach(c => {
       const ativo = c.dataset.alvo === atual.id;
       c.classList.toggle("ativo", ativo);
+      if (ativo) {
+        // mantém o botão ativo visível na fileira horizontal, sem mexer na rolagem da página
+        const alvo = c.offsetLeft - indiceEl.clientWidth / 2 + c.offsetWidth / 2;
+        indiceEl.scrollTo({ left: Math.max(0, alvo), behavior: "smooth" });
+      }
     });
   }
 
@@ -897,7 +1013,7 @@
     overlayModal.classList.add("aberto");
 
     if (trabalho.tipo === "word") {
-      corpoModal.innerHTML = `<div class="carregando-modal"><span style="font-size:2.2rem;">📘</span><span>Abrindo documento…</span></div>`;
+      corpoModal.innerHTML = `<div class="carregando-modal"><span>Abrindo documento…</span></div>`;
       try {
         const resp = await fetch(trabalho.rawUrl);
         if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -906,7 +1022,7 @@
         corpoModal.innerHTML = `<div class="conteudo-docx">${resultado.value}</div>`;
       } catch (erro) {
         console.error("Erro ao converter Word:", erro);
-        corpoModal.innerHTML = `<div class="carregando-modal"><span style="font-size:2.2rem;">⚠️</span><span>Não foi possível abrir a pré-visualização. Use "Nova aba" ou "Baixar".</span></div>`;
+        corpoModal.innerHTML = `<div class="carregando-modal"><span>Não foi possível abrir a pré-visualização. Use "Nova aba" ou "Baixar".</span></div>`;
       }
       return;
     }
@@ -923,92 +1039,112 @@
   overlayModal.addEventListener("click", (e) => { if (e.target === overlayModal) fecharModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharModal(); });
 
-  // ===== Cards =====
-  function criarCard(t) {
+  // ===== Trabalhos =====
+  function criarTrabalho(t) {
     const ehPdf = t.tipo === "pdf";
     const ehWord = t.tipo === "word";
-    const citacao = montarCitacao(t);
+    const rotuloTipo = ehPdf ? "PDF" : ehWord ? "Word" : "Arquivo";
 
-    const card = document.createElement("article");
-    card.className = `card-trabalho${ehWord ? " word" : ""}`;
-    card.id = t.id;
+    const el = document.createElement("article");
+    el.className = "trabalho";
+    el.id = t.id;
 
-    card.innerHTML = `
-      <div class="card-abrir" role="button" tabindex="0" aria-label="Abrir: ${escaparHtml(t.titulo)}">
-        <div class="preview-pdf ${ehWord ? "preview-word" : ""}" ${ehPdf ? `data-url="${escaparHtml(t.rawUrl)}"` : ""}>
-          ${ehPdf
-            ? `<div class="aviso-preview"><span>📄</span><br>Carregando pré-visualização…</div>`
-            : ehWord
-              ? `<span class="icone-word">📘</span><span class="texto-preview-word">Documento Word<br>Abre direto para visualização</span>`
-              : `<span style="font-size:2rem;">📎</span>`}
-        </div>
-        <div class="info-card">
-          <div class="etiquetas-card">
-            <span class="tipo-arquivo ${t.tipo}">${ehPdf ? "PDF" : ehWord ? "Word" : "Arquivo"}</span>
-            ${t.ano ? `<span class="tag-ano">${t.ano}</span>` : ""}
-          </div>
-          <h3 class="titulo-card">${escaparHtml(t.titulo)}</h3>
-          <span class="abrir-direto">Abrir documento ↗</span>
-        </div>
+    el.innerHTML = `
+      <div class="capa ${ehWord ? "word" : ""}" role="button" tabindex="0" aria-label="Ler: ${escaparHtml(t.titulo)}" ${ehPdf ? `data-url="${escaparHtml(t.rawUrl)}"` : ""}>
+        ${ehPdf ? "" : `${ICONE_WORD}<span>${rotuloTipo.toUpperCase()}</span>`}
       </div>
-      <div class="citacao">
-        <div class="citacao-topo">
-          <span class="citacao-rotulo">Como citar (ABNT)</span>
-          <button type="button" class="botao-copiar">Copiar citação</button>
+      <div class="conteudo-trabalho">
+        <div class="etiquetas">
+          <span class="etiqueta ${t.tipo}">${rotuloTipo}</span>
+          ${t.ano ? `<span class="etiqueta ano">${t.ano}</span>` : ""}
         </div>
-        <p class="citacao-texto">${citacao.html}</p>
+        <h3 class="titulo-trabalho">${escaparHtml(t.titulo)}</h3>
+        <p class="autoria"><strong>${escaparHtml(AUTOR_EXIBIDO)}</strong><br>${escaparHtml(INSTITUICAO_EXIBIDA)}</p>
+        <div class="acoes">
+          <button type="button" class="botao primario btn-ler">${ICONE_LER} Ler documento</button>
+          <button type="button" class="botao secundario btn-citar">${ICONE_CITAR} <span>Copiar citação</span></button>
+        </div>
       </div>
     `;
 
-    const areaAbrir = card.querySelector(".card-abrir");
-    areaAbrir.addEventListener("click", () => abrirDocumento(t));
-    areaAbrir.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirDocumento(t); }
-    });
+    const abrir = () => abrirDocumento(t);
+    const capa = el.querySelector(".capa");
+    capa.addEventListener("click", abrir);
+    capa.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
+    el.querySelector(".titulo-trabalho").addEventListener("click", abrir);
+    el.querySelector(".btn-ler").addEventListener("click", abrir);
 
-    const botaoCopiar = card.querySelector(".botao-copiar");
-    botaoCopiar.addEventListener("click", async () => {
-      // Recalcula na hora do clique para a data de acesso ser a do momento da cópia
-      const ok = await copiarTexto(montarCitacao(t).texto);
-      botaoCopiar.textContent = ok ? "Copiado ✓" : "Não foi possível copiar";
-      botaoCopiar.classList.toggle("copiado", ok);
+    const botaoCitar = el.querySelector(".btn-citar");
+    const rotuloCitar = botaoCitar.querySelector("span");
+    botaoCitar.addEventListener("click", async () => {
+      // Monta no momento do clique, para o "Acesso em" ser a data real da cópia
+      const ok = await copiarTexto(montarCitacao(t));
+      rotuloCitar.textContent = ok ? "Citação copiada ✓" : "Não foi possível copiar";
+      botaoCitar.classList.toggle("copiado", ok);
+      mostrarAviso(ok ? "Citação ABNT copiada. É só colar no seu trabalho." : "Não foi possível copiar a citação neste navegador.");
       setTimeout(() => {
-        botaoCopiar.textContent = "Copiar citação";
-        botaoCopiar.classList.remove("copiado");
-      }, 2000);
+        rotuloCitar.textContent = "Copiar citação";
+        botaoCitar.classList.remove("copiado");
+      }, 2200);
     });
 
-    return card;
+    return el;
   }
 
-  function renderizarLista(lista) {
+  function mostrarEsqueleto() {
+    conteudo.innerHTML = `<div class="lista-trabalhos">` + [1, 2, 3].map(() => `
+      <div class="esqueleto">
+        <div class="bloco capa-esq"></div>
+        <div>
+          <div class="bloco linha-esq curta"></div>
+          <div class="bloco linha-esq longa"></div>
+          <div class="bloco linha-esq"></div>
+          <div class="bloco linha-esq curta"></div>
+        </div>
+      </div>`).join("") + `</div>`;
+  }
+
+  function renderizarLista(lista, termo) {
     conteudo.innerHTML = "";
 
     if (lista.length === 0) {
-      const aviso = document.createElement("p");
+      const aviso = document.createElement("div");
       aviso.className = "vazio";
-      aviso.textContent = todosTrabalhos.length > 0
-        ? "Nenhum trabalho encontrado. Tente outro termo de busca."
-        : "Nenhum trabalho publicado ainda. Envie arquivos .pdf, .doc ou .docx para o repositório e eles aparecerão aqui!";
+      const titulo = document.createElement("strong");
+      const texto = document.createElement("span");
+      if (termo) {
+        titulo.textContent = "Nenhum resultado encontrado";
+        texto.textContent = "Tente buscar por outra palavra do título ou pelo ano.";
+      } else {
+        titulo.textContent = "Nenhum trabalho disponível no momento";
+        texto.textContent = "Novas produções serão publicadas aqui.";
+      }
+      aviso.append(titulo, texto);
       conteudo.appendChild(aviso);
       return;
     }
 
-    const grade = document.createElement("div");
-    grade.className = "grade-trabalhos";
+    const listaEl = document.createElement("div");
+    listaEl.className = "lista-trabalhos";
 
     lista.forEach(t => {
-      const card = criarCard(t);
-      grade.appendChild(card);
-      const previewEl = card.querySelector(".preview-pdf[data-url]");
-      if (previewEl) {
-        if (observador) observador.observe(previewEl);
-        else renderizarPrimeiraPagina(previewEl.dataset.url, previewEl);
+      const el = criarTrabalho(t);
+      listaEl.appendChild(el);
+      const capa = el.querySelector(".capa[data-url]");
+      if (capa) {
+        if (observador) observador.observe(capa);
+        else renderizarPrimeiraPagina(capa.dataset.url, capa);
       }
     });
 
-    conteudo.appendChild(grade);
+    conteudo.appendChild(listaEl);
     acompanharRolagem();
+  }
+
+  function atualizarResumo() {
+    statTotal.textContent = todosTrabalhos.length;
+    const anos = [...new Set(todosTrabalhos.map(t => t.ano).filter(Boolean))].sort();
+    statAnos.textContent = anos.length === 0 ? "—" : (anos[0] === anos[anos.length - 1] ? anos[0] : `${anos[0]}–${anos[anos.length - 1]}`);
   }
 
   function aplicarFiltros() {
@@ -1017,22 +1153,31 @@
       ? todosTrabalhos.filter(t => t.titulo.toLowerCase().includes(termo) || t.ano.includes(termo))
       : todosTrabalhos;
 
-    contadorEl.textContent = `${filtrados.length} trabalho${filtrados.length !== 1 ? "s" : ""}`;
+    const n = filtrados.length;
+    resultadoEl.textContent = termo
+      ? `${n} resultado${n !== 1 ? "s" : ""} para “${busca.value.trim()}”`
+      : `${n} trabalho${n !== 1 ? "s" : ""}`;
+
     montarIndice(filtrados);
-    renderizarLista(filtrados);
+    renderizarLista(filtrados, termo);
   }
 
   async function montarSite() {
-    conteudo.innerHTML = `<p class="carregando">Carregando trabalhos…</p>`;
+    mostrarEsqueleto();
 
     try {
       todosTrabalhos = await buscarTodosArquivos();
     } catch (e) {
-      conteudo.innerHTML = `<p class="vazio">⚠️ Não foi possível carregar os arquivos. Verifique a conexão e recarregue a página.</p>`;
+      conteudo.innerHTML = `<div class="vazio"><strong>Não foi possível carregar os trabalhos</strong>Verifique a conexão e recarregue a página.</div>`;
       return;
     }
 
+    atualizarResumo();
     aplicarFiltros();
+
+    // Link direto para um trabalho (ex.: site/#t-relatorio-estagio-2026)
+    const alvo = decodeURIComponent(location.hash.slice(1));
+    if (alvo) setTimeout(() => irParaTrabalho(alvo, false), 300);
   }
 
   busca.addEventListener("input", aplicarFiltros);
