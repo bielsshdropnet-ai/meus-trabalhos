@@ -668,6 +668,94 @@
     .titulo-modal { font-size: 0.92rem; }
     .botao-modal { padding: 0.4rem 0.6rem; font-size: 0.75rem; }
   }
+
+  /* ===== Abertura institucional — identidade Ciências Naturais ===== */
+  :root { --largura: 1120px; }
+  .topo {
+    background:
+      radial-gradient(ellipse at 83% 42%, rgba(142,190,104,.22), transparent 32%),
+      radial-gradient(ellipse at 8% 100%, rgba(84,160,228,.15), transparent 36%),
+      linear-gradient(125deg,#102f20 0%,#1b492d 52%,#285b38 100%);
+  }
+  .topo-interno { max-width: 1120px; padding: 2rem 2rem 2.5rem; }
+  .instituicao {
+    display:grid; grid-template-columns: 142px minmax(0,1fr) 142px;
+    align-items:center; gap:1.5rem; padding-bottom:1.6rem; margin-bottom:2.5rem;
+    border-bottom:1px solid rgba(255,255,255,.2);
+  }
+  .marca-curso,.marca-ufpa { display:flex; flex-direction:column; align-items:center; gap:.45rem; }
+  .marca-curso > span,.marca-ufpa > span {
+    color:rgba(255,255,255,.72); font-size:.65rem; letter-spacing:.13em;
+    text-transform:uppercase; font-weight:700;
+  }
+  .selo { width:132px; height:132px; border-radius:22px; padding:10px; background:#fff;
+    box-shadow:0 12px 32px rgba(0,0,0,.24); }
+  .selo-curso { width:142px; height:142px; padding:8px; }
+  .selo-ufpa { width:118px; height:118px; padding:9px; }
+  .selo img { width:100%; height:100%; object-fit:contain; }
+  .instituicao-texto { display:flex; flex-direction:column; gap:.22rem; font-size:.84rem;
+    letter-spacing:.025em; text-transform:none; line-height:1.5; color:rgba(255,255,255,.75); }
+  .instituicao-texto .universidade { color:#d7e8ce; font-weight:700; text-transform:uppercase;
+    letter-spacing:.11em; font-size:.76rem; }
+  .instituicao-texto strong { font-family:var(--fonte-titulo); font-size:clamp(1.45rem,3vw,2rem);
+    line-height:1.18; margin:.15rem 0; letter-spacing:-.02em; }
+  .abertura { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);
+    align-items:center; gap:2rem; min-height:260px; }
+  .selo-rotulo { display:inline-flex; align-items:center; gap:.55rem; color:#c8e6ae;
+    font-size:.72rem; letter-spacing:.16em; margin-bottom:1rem; }
+  .ponto-rotulo { width:8px;height:8px;border-radius:50%;background:#a9d879;box-shadow:0 0 0 5px rgba(169,216,121,.13); }
+  .topo h1 { font-family:var(--fonte-titulo); font-size:clamp(2.65rem,6vw,4.65rem);
+    line-height:1.03; letter-spacing:-.035em; max-width:700px; margin-bottom:1rem; }
+  .topo h1 em { color:#b9df91; font-weight:600; }
+  .topo .descricao { max-width:62ch; font-size:1rem; color:rgba(255,255,255,.83); line-height:1.8; }
+  .temas-ciencia { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.35rem; }
+  .temas-ciencia span { border:1px solid rgba(220,242,207,.25); background:rgba(255,255,255,.07);
+    color:#e1efd9; padding:.38rem .72rem; border-radius:999px; font-size:.72rem; }
+  .ciencia-ilustracao { min-height:245px; position:relative; display:flex; align-items:center; justify-content:center; }
+  .orbita { position:absolute; width:205px;height:205px;border:1px solid rgba(207,232,184,.35);border-radius:50%; transform:rotate(-28deg) scaleY(.48); }
+  .orbita-dois { width:205px;height:205px;transform:rotate(55deg) scaleY(.48);border-color:rgba(120,184,221,.5); }
+  .nucleo { width:94px;height:94px;border-radius:50%;display:grid;place-items:center;
+    color:#e7f4d9;font-size:3.5rem;background:radial-gradient(circle,#5d8e52,#244d35);
+    border:1px solid rgba(220,242,207,.4);box-shadow:0 0 55px rgba(151,204,115,.25); }
+  .simbolo { position:absolute; color:#d8efc7; font-size:1.7rem; }
+  .simbolo-a { top:28px;right:22%; }.simbolo-b { bottom:45px;left:16%;font-size:2.3rem; }.simbolo-c { top:48%;right:5%; }
+  .legenda-ciencia { position:absolute;bottom:0;color:rgba(255,255,255,.48);font-size:.58rem;letter-spacing:.2em; }
+  .estatisticas { gap:0; margin-top:2.1rem; padding-top:1.35rem; border-top:1px solid rgba(255,255,255,.17); }
+  .estatistica { min-width:160px; padding-right:2rem; margin-right:2rem; border-right:1px solid rgba(255,255,255,.16); }
+  .estatistica:last-child { border:0; }
+  .estatistica strong { font-family:var(--fonte-texto);font-size:1.55rem; }
+  .estatistica span { font-size:.66rem;letter-spacing:.11em; }
+  /* Formatos adicionais */
+  .etiqueta.slide { background:#fff0e5;color:#b45309; }
+  .etiqueta.planilha { background:#e5f4e9;color:#187443; }
+  .etiqueta.csv { background:#e5f4e9;color:#187443; }
+  .capa.slide { background:linear-gradient(145deg,#fff0e5,#fbd7bd);color:#b45309; }
+  .capa.planilha,.capa.csv { background:linear-gradient(145deg,#e5f4e9,#c6e8d1);color:#187443; }
+  .capa.slide svg,.capa.planilha svg,.capa.csv svg { width:42px;height:42px; }
+  .capa { flex-direction:column;gap:.4rem;font-weight:700;font-size:.72rem;letter-spacing:.07em; }
+  .visualizador-office { width:100%;height:100%;min-height:560px;border:0;background:#fff; }
+  @media(max-width:700px) {
+    .topo-interno { padding:1.25rem 1.2rem 2rem; }
+    .instituicao { grid-template-columns:86px minmax(0,1fr);gap:1rem;margin-bottom:1.8rem;padding-bottom:1.2rem; }
+    .selo-curso { width:86px;height:86px;border-radius:15px;padding:6px; }
+    .marca-curso > span { display:none; }
+    .marca-ufpa { grid-column:1;grid-row:2;align-items:flex-start; }
+    .selo-ufpa { width:58px;height:58px;border-radius:11px;padding:5px; }
+    .marca-ufpa > span { display:none; }
+    .instituicao-texto { grid-column:2;grid-row:1 / span 2;font-size:.72rem; }
+    .instituicao-texto .universidade { font-size:.65rem; }
+    .instituicao-texto strong { font-size:1.25rem; }
+    .abertura { grid-template-columns:1fr;gap:.3rem; }
+    .topo h1 { font-size:clamp(2.35rem,11vw,3.3rem); }
+    .topo .descricao { font-size:.91rem; }
+    .ciencia-ilustracao { min-height:150px; transform:scale(.82);margin:-.3rem 0; }
+    .estatisticas { gap:1rem; }
+    .estatistica { min-width:0;flex:1;padding-right:.8rem;margin-right:0; }
+    .estatistica strong { font-size:1.25rem; }
+    .estatistica span { font-size:.58rem; }
+    .visualizador-office { min-height:65vh; }
+  }
+
 </style>
 </head>
 <body>
@@ -675,22 +763,42 @@
 <header class="topo">
   <div class="topo-interno">
     <div class="instituicao">
-      <div class="selo"><img src="logo-ciencias-natureza.webp" alt="Logo da Licenciatura em Ciências Naturais"></div>
-      <div class="instituicao-texto">
-        Universidade Federal do Pará
-        <strong>Licenciatura em Ciências Naturais</strong>
-        Faculdade de Ciências Naturais · Campus Universitário do Tocantins-Cametá
+      <div class="marca-curso">
+        <div class="selo selo-curso"><img src="logo-ciencias-natureza.webp" alt="Logo da Licenciatura em Ciências Naturais"></div>
+        <span>Identidade do curso</span>
       </div>
-      <div class="selo"><img src="brasao-ufpa.jpg" alt="Brasão da UFPA"></div>
+      <div class="instituicao-texto">
+        <span class="universidade">Universidade Federal do Pará</span>
+        <strong>Licenciatura em Ciências Naturais</strong>
+        <span>Faculdade de Ciências Naturais</span>
+        <span>Campus Universitário do Tocantins · Cametá, Pará</span>
+      </div>
+      <div class="marca-ufpa">
+        <div class="selo selo-ufpa"><img src="brasao-ufpa.jpg" alt="Brasão da Universidade Federal do Pará"></div>
+        <span>UFPA</span>
+      </div>
     </div>
 
-    <span class="selo-rotulo">Repositório acadêmico</span>
-    <h1>Acervo Acadêmico</h1>
-    <p class="descricao">Relatórios, relatos de experiência, estágios supervisionados e demais produções da Licenciatura em Ciências Naturais, disponíveis para leitura e citação no padrão ABNT.</p>
+    <div class="abertura">
+      <div class="abertura-texto">
+        <span class="selo-rotulo"><span class="ponto-rotulo"></span> Repositório acadêmico</span>
+        <h1>Conhecimento que <em>transforma</em>.</h1>
+        <p class="descricao">Um espaço de consulta e compartilhamento da produção acadêmica da Licenciatura em Ciências Naturais. Explore pesquisas, relatórios, apresentações e materiais desenvolvidos ao longo da formação universitária.</p>
+        <div class="temas-ciencia" aria-label="Áreas das Ciências Naturais">
+          <span>Biologia</span><span>Química</span><span>Física</span><span>Meio ambiente</span><span>Educação científica</span>
+        </div>
+      </div>
+      <div class="ciencia-ilustracao" aria-hidden="true">
+        <div class="orbita orbita-um"></div><div class="orbita orbita-dois"></div>
+        <div class="nucleo">✳</div><span class="simbolo simbolo-a">⚛</span><span class="simbolo simbolo-b">⌁</span><span class="simbolo simbolo-c">✧</span>
+        <span class="legenda-ciencia">CIÊNCIA · PESQUISA · EDUCAÇÃO</span>
+      </div>
+    </div>
 
     <div class="estatisticas">
-      <div class="estatistica"><strong id="stat-total">—</strong><span>Trabalhos</span></div>
-      <div class="estatistica"><strong id="stat-anos">—</strong><span>Período</span></div>
+      <div class="estatistica"><strong id="stat-total">—</strong><span>Materiais disponíveis</span></div>
+      <div class="estatistica"><strong id="stat-anos">—</strong><span>Período acadêmico</span></div>
+      <div class="estatistica"><strong>4</strong><span>Formatos de consulta</span></div>
     </div>
   </div>
 </header>
@@ -830,6 +938,8 @@
     const ext = caminho.toLowerCase().split(".").pop();
     if (ext === "pdf") return "pdf";
     if (ext.startsWith("doc")) return "word";
+    if (["ppt", "pptx", "pps", "ppsx"].includes(ext)) return "slide";
+    if (["xls", "xlsx", "xlsm", "csv", "ods"].includes(ext)) return ext === "csv" ? "csv" : "planilha";
     return "outro";
   }
 
@@ -919,7 +1029,7 @@
     const dados = await resp.json();
     if (!Array.isArray(dados.tree)) return null;
     return dados.tree
-      .filter(item => item.type === "blob" && /\.(pdf|docx?)$/i.test(item.path))
+      .filter(item => item.type === "blob" && /\.(pdf|docx?|pptx?|ppsx?|xlsx?|xlsm|csv|ods)$/i.test(item.path))
       .map(item => ({
         id: gerarId(item.path),
         titulo: formatarTitulo(item.path),
@@ -1013,6 +1123,12 @@
     linkBaixar.setAttribute("download", trabalho.caminho.split("/").pop());
     overlayModal.classList.add("aberto");
 
+    if (trabalho.tipo === "slide" || trabalho.tipo === "planilha" || trabalho.tipo === "csv") {
+      const officeUrl = "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(trabalho.rawUrl);
+      corpoModal.innerHTML = `<iframe class="visualizador-office" title="Pré-visualização de ${escaparHtml(trabalho.titulo)}" src="${officeUrl}" loading="lazy" allowfullscreen></iframe>`;
+      return;
+    }
+
     if (trabalho.tipo === "word") {
       corpoModal.innerHTML = `<div class="carregando-modal"><span>Abrindo documento…</span></div>`;
       try {
@@ -1044,14 +1160,15 @@
   function criarTrabalho(t) {
     const ehPdf = t.tipo === "pdf";
     const ehWord = t.tipo === "word";
-    const rotuloTipo = ehPdf ? "PDF" : ehWord ? "Word" : "Arquivo";
+    const rotulos = { pdf:"PDF", word:"Word", slide:"Apresentação", planilha:"Planilha", csv:"Planilha CSV", outro:"Arquivo" };
+    const rotuloTipo = rotulos[t.tipo] || "Arquivo";
 
     const el = document.createElement("article");
     el.className = "trabalho";
     el.id = t.id;
 
     el.innerHTML = `
-      <div class="capa ${ehWord ? "word" : ""}" role="button" tabindex="0" aria-label="Ler: ${escaparHtml(t.titulo)}" ${ehPdf ? `data-url="${escaparHtml(t.rawUrl)}"` : ""}>
+      <div class="capa ${t.tipo}" role="button" tabindex="0" aria-label="Abrir: ${escaparHtml(t.titulo)}" ${ehPdf ? `data-url="${escaparHtml(t.rawUrl)}"` : ""}>
         ${ehPdf ? "" : `${ICONE_WORD}<span>${rotuloTipo.toUpperCase()}</span>`}
       </div>
       <div class="conteudo-trabalho">
