@@ -101,11 +101,26 @@
 
   /* Logos direto sobre o fundo claro, sem caixa nem círculo */
   .selo {
+    position: relative;
     background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+  }
+
+  /* Névoa clara só atrás de cada logo: apaga os desenhos de ciências ali, sem aparecer como forma */
+  .selo::before {
+    content: "";
+    position: absolute;
+    inset: -14%;
+    z-index: -1;
+    background: radial-gradient(circle at center,
+      rgba(246, 245, 238, 1) 0%,
+      rgba(246, 245, 238, 1) 55%,
+      rgba(246, 245, 238, 0.6) 72%,
+      rgba(246, 245, 238, 0) 92%);
+    pointer-events: none;
   }
 
   .selo img {
