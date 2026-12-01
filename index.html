@@ -1153,13 +1153,15 @@
 
   // Dados de cada trabalho para a citação ABNT (opcional).
   // A chave é o identificador do arquivo: o nome sem extensão, em minúsculas, sem acento, com hífens (o mesmo que aparece no link #t-...).
-  // Campos: titulo, subtitulo, tipo, autores (lista no formato "SOBRENOME, Nome"). Qualquer campo pode ser omitido.
+  // Campos: titulo, subtitulo, tipo, ano, autores (lista no formato "SOBRENOME, Nome"). Qualquer campo pode ser omitido.
+  // O "ano" só é preciso quando o nome do arquivo não tem o ano (senão a referência sai com [s.d.]).
   const INFO_TRABALHOS = {
-    // "relatorio-estagio-2026": {
-    //   titulo: "Relatório de observação",
-    //   subtitulo: "Ciências no 7º ano do ensino fundamental",
-    //   tipo: "Relatório de Estágio Supervisionado II",
-    //   autores: ["MENDES, Gabriel de Jesus Serrão"]
+    // "plano-de-aula": {
+    //   titulo: "Plano de aula",
+    //   subtitulo: "Raios X e tomografia computadorizada na medicina",
+    //   tipo: "Plano de aula",
+    //   ano: 2026,
+    //   autores: ["MENDES, G. J. S."]
     // },
   };
 
@@ -1268,6 +1270,7 @@
     return {
       ...t,
       titulo: info.titulo || t.titulo,
+      ano: String(info.ano || t.ano || ""),
       subtitulo: info.subtitulo || "",
       tipoTrabalho: info.tipo || tipoDeduzido || TIPO_TRABALHO,
       autores: (info.autores && info.autores.length) ? info.autores : [AUTOR_ABNT],
