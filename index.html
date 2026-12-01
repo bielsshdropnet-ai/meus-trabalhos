@@ -6,6 +6,25 @@
 <title>Acervo Acadêmico — Licenciatura em Ciências Naturais | UFPA</title>
 <meta name="description" content="Acervo acadêmico da Licenciatura em Ciências Naturais — Faculdade de Ciências Naturais, UFPA, Cametá/PA. Leitura e citação no padrão ABNT.">
 <meta name="google-site-verification" content="UyjZjEd75GsXWywR0qyGs2EjP7aeQKqI5uPj18dZ_DE" />
+<meta name="theme-color" content="#11475c">
+
+<!-- Ícone da aba do navegador -->
+<link rel="icon" type="image/jpeg" href="brasao-ufpa.jpg">
+<link rel="apple-touch-icon" href="brasao-ufpa.jpg">
+
+<!-- Pré-visualização ao compartilhar o link (WhatsApp, Telegram, Facebook, LinkedIn etc.) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Acervo Acadêmico — Ciências Naturais | UFPA">
+<meta property="og:title" content="Acervo Acadêmico — Licenciatura em Ciências Naturais | UFPA">
+<meta property="og:description" content="Relatórios, pesquisas e trabalhos acadêmicos da Licenciatura em Ciências Naturais (UFPA, Cametá/PA), para leitura e citação no padrão ABNT.">
+<meta property="og:url" content="https://www.trabalho.ufpa.cc.cd/">
+<meta property="og:image" content="https://www.trabalho.ufpa.cc.cd/brasao-ufpa.jpg">
+<meta property="og:image:alt" content="Brasão da Universidade Federal do Pará">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Acervo Acadêmico — Licenciatura em Ciências Naturais | UFPA">
+<meta name="twitter:description" content="Relatórios, pesquisas e trabalhos acadêmicos da Licenciatura em Ciências Naturais (UFPA), para leitura e citação no padrão ABNT.">
+<meta name="twitter:image" content="https://www.trabalho.ufpa.cc.cd/brasao-ufpa.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
@@ -1145,6 +1164,7 @@
 
   const ICONE_LER = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>`;
   const ICONE_CITAR = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>`;
+  const ICONE_LINK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>`;
   const ICONE_WORD = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 12.5 10 17l1.5-3.5L13 17l1.5-4.5"/></svg>`;
 
   // ===== Elementos =====
@@ -1504,6 +1524,7 @@
         <div class="acoes">
           <button type="button" class="botao primario btn-ler">${ICONE_LER} Ler documento</button>
           <button type="button" class="botao secundario btn-citar" data-tipo="texto" title="Copia a citação para usar dentro do texto, por exemplo (Mendes, 2026)">${ICONE_CITAR} <span>Citar no texto</span></button>
+          <button type="button" class="botao secundario btn-link" title="Copia o endereço direto deste trabalho no site">${ICONE_LINK} <span>Copiar link</span></button>
           <button type="button" class="botao secundario btn-citar" data-tipo="referencia" title="Copia a referência completa, para a lista de referências">${ICONE_CITAR} <span>Referência completa</span></button>
         </div>
       </div>
@@ -1515,6 +1536,18 @@
     capa.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
     el.querySelector(".titulo-trabalho").addEventListener("click", abrir);
     el.querySelector(".btn-ler").addEventListener("click", abrir);
+
+    // Link direto para este trabalho (abre o site já rolando até ele)
+    const botaoLink = el.querySelector(".btn-link");
+    const rotuloLink = botaoLink.querySelector("span");
+    botaoLink.addEventListener("click", async () => {
+      const base = location.protocol.startsWith("http") ? location.origin + location.pathname : URL_SITE_PADRAO;
+      const ok = await copiarTexto(`${base}#${t.id}`);
+      rotuloLink.textContent = ok ? "Link copiado ✓" : "Não foi possível copiar";
+      botaoLink.classList.toggle("copiado", ok);
+      mostrarAviso(ok ? "Link deste trabalho copiado." : "Não foi possível copiar neste navegador.");
+      setTimeout(() => { rotuloLink.textContent = "Copiar link"; botaoLink.classList.remove("copiado"); }, 2200);
+    });
 
     el.querySelectorAll(".btn-citar").forEach(botaoCitar => {
       const rotuloCitar = botaoCitar.querySelector("span");
