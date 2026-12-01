@@ -8,7 +8,7 @@
 <meta name="google-site-verification" content="UyjZjEd75GsXWywR0qyGs2EjP7aeQKqI5uPj18dZ_DE" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
 <style>
@@ -31,7 +31,11 @@
     --sombra-forte: 0 2px 4px rgba(27, 66, 32, 0.08), 0 14px 32px rgba(27, 66, 32, 0.14);
     --fonte-texto: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --fonte-titulo: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-    --largura: 960px;
+    --largura: 1120px;
+    --petroleo-escuro: #0c2d3f;
+    --petroleo: #11475c;
+    --petroleo-claro: #1a6a78;
+    --dourado: #d2ac5a;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,24 +53,31 @@
   a { color: inherit; }
   button { font-family: inherit; }
 
-  /* ===== Topo institucional ===== */
+  /* =====================================================
+     CABEÇALHO ACADÊMICO
+     ===================================================== */
   .topo {
     position: relative;
     color: #fff;
-    background:
-      radial-gradient(1200px 400px at 85% -10%, rgba(84, 160, 228, 0.35), transparent 60%),
-      radial-gradient(900px 380px at 0% 110%, rgba(116, 169, 66, 0.35), transparent 60%),
-      linear-gradient(135deg, var(--verde-profundo) 0%, var(--verde-escuro) 100%);
     overflow: hidden;
+    background:
+      radial-gradient(900px 380px at 85% -10%, rgba(64, 170, 190, 0.28), transparent 62%),
+      radial-gradient(800px 360px at 0% 110%, rgba(210, 172, 90, 0.14), transparent 60%),
+      linear-gradient(135deg, var(--petroleo-escuro) 0%, var(--petroleo) 55%, var(--petroleo-claro) 100%);
+    border-bottom: 4px solid var(--dourado);
   }
 
-  .topo::after {
-    content: "";
+  /* Fundo com símbolos de Física, Química e Biologia */
+  .fundo-ciencias {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.07) 1px, transparent 0);
-    background-size: 22px 22px;
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    opacity: 0.17;
     pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.75) 100%);
+    mask-image: linear-gradient(180deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.75) 100%);
   }
 
   .topo-interno {
@@ -74,87 +85,155 @@
     z-index: 1;
     max-width: var(--largura);
     margin: 0 auto;
-    padding: 1.6rem 1.5rem 3.2rem;
+    padding: 1.8rem 2rem 1.6rem;
   }
 
+  /* --- Faixa institucional --- */
   .instituicao {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 1rem;
-    padding-bottom: 1.3rem;
-    margin-bottom: 2.4rem;
-    border-bottom: 1px solid rgba(255,255,255,0.18);
+    gap: 1.8rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   }
 
   .selo {
-    width: 116px;
-    height: 116px;
-    flex-shrink: 0;
     background: #fff;
-    border-radius: 20px;
+    border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 8px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    padding: 10px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32), 0 0 0 3px rgba(210, 172, 90, 0.55);
+    flex-shrink: 0;
   }
 
-  .selo img { width: 100%; height: 100%; object-fit: contain; }
+  .selo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  .selo-ufpa { width: 132px; height: 132px; }
+  .selo-curso { width: 168px; height: 132px; }
 
   .instituicao-texto {
-    font-size: 0.74rem;
-    letter-spacing: 0.09em;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    line-height: 1.4;
+  }
+
+  .instituicao-texto .universidade {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    line-height: 1.5;
-    color: rgba(255,255,255,0.78);
+    color: var(--dourado);
   }
 
-  .instituicao-texto strong {
-    display: block;
+  .instituicao-texto .faculdade {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.88);
+    letter-spacing: 0.04em;
+  }
+
+  .instituicao-texto .curso {
     font-family: var(--fonte-titulo);
-    font-size: 1.4rem;
-    line-height: 1.25;
-    margin: 0.15rem 0;
-    letter-spacing: 0.01em;
-    text-transform: none;
+    font-size: clamp(1.4rem, 2.8vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0.2rem 0;
     color: #fff;
-    font-weight: 600;
   }
 
-  .instituicao .selo:last-child { margin-left: auto; }
+  .instituicao-texto .campus {
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .filete {
+    width: 64px;
+    height: 2px;
+    background: var(--dourado);
+    margin: 0.55rem 0 0.2rem;
+    border-radius: 2px;
+  }
+
+  /* --- Apresentação --- */
+  .abertura { text-align: center; max-width: 820px; margin: 0 auto; }
 
   .selo-rotulo {
     display: inline-block;
     font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
+    font-weight: 700;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #CFE8B8;
-    margin-bottom: 0.7rem;
+    color: var(--dourado);
+    margin-bottom: 0.6rem;
   }
 
   .topo h1 {
     font-family: var(--fonte-titulo);
-    font-size: clamp(2.1rem, 5.2vw, 3.1rem);
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
     font-weight: 700;
-    line-height: 1.12;
+    line-height: 1.1;
     letter-spacing: -0.01em;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitulo {
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255, 255, 255, 0.9);
     margin-bottom: 0.9rem;
   }
 
   .topo .descricao {
-    max-width: 60ch;
-    font-size: 1.02rem;
+    max-width: 66ch;
+    margin: 0 auto;
+    font-size: 0.95rem;
     line-height: 1.7;
-    color: rgba(255,255,255,0.86);
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .temas-ciencia {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+  }
+
+  .temas-ciencia span {
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.92);
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
   }
 
   .estatisticas {
     display: flex;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 2.2rem;
-    margin-top: 2rem;
+    margin-top: 1.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
   }
+
+  .estatistica {
+    padding: 0 2rem;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .estatistica:last-child { border-right: 0; }
 
   .estatistica strong {
     display: block;
@@ -162,13 +241,14 @@
     font-size: 1.7rem;
     font-weight: 700;
     line-height: 1.1;
+    color: #fff;
   }
 
   .estatistica span {
-    font-size: 0.74rem;
-    letter-spacing: 0.1em;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.7);
+    color: rgba(255, 255, 255, 0.7);
   }
 
   /* ===== Barra de busca e índice ===== */
@@ -283,7 +363,7 @@
 
   /* ===== Lista ===== */
   main {
-    max-width: var(--largura);
+    max-width: 960px;
     margin: 0 auto;
     padding: 1.6rem 1.5rem 5rem;
   }
@@ -495,7 +575,7 @@
   }
 
   .rodape-interno {
-    max-width: var(--largura);
+    max-width: 960px;
     margin: 0 auto;
     padding: 2.2rem 1.5rem 2.4rem;
     display: flex;
@@ -644,17 +724,49 @@
     padding: 1rem;
   }
 
+  /* Formatos adicionais */
+  .etiqueta.slide { background:#fff0e5;color:#b45309; }
+  .etiqueta.planilha,.etiqueta.csv { background:#e5f4e9;color:#187443; }
+  .capa.slide { background:linear-gradient(145deg,#fff0e5,#fbd7bd);color:#b45309; }
+  .capa.planilha,.capa.csv { background:linear-gradient(145deg,#e5f4e9,#c6e8d1);color:#187443; }
+  .capa.slide svg,.capa.planilha svg,.capa.csv svg { width:42px;height:42px; }
+  .capa { flex-direction:column;gap:.4rem;font-weight:700;font-size:.72rem;letter-spacing:.07em; }
+  .visualizador-office { width:100%;height:100%;min-height:560px;border:0;background:#fff; }
+
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 
-  @media (max-width: 640px) {
-    .topo-interno { padding: 1.2rem 1.25rem 2.4rem; }
-    .instituicao { margin-bottom: 1.8rem; flex-wrap: wrap; row-gap: 1rem; }
-    .selo { width: 88px; height: 88px; border-radius: 16px; }
-    .instituicao-texto { order: 3; flex-basis: 100%; font-size: 0.66rem; }
-    .instituicao-texto strong { font-size: 1.2rem; }
-    .estatisticas { gap: 1.6rem; }
+  /* ===== Responsivo ===== */
+  @media (max-width: 760px) {
+    .topo-interno { padding: 1.2rem 1.1rem 1.4rem; }
+
+    .instituicao {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "ufpa curso"
+        "texto texto";
+      justify-items: center;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .selo-ufpa { grid-area: ufpa; width: 104px; height: 104px; justify-self: start; }
+    .selo-curso { grid-area: curso; width: 132px; height: 104px; justify-self: end; }
+    .instituicao-texto { grid-area: texto; }
+    .instituicao-texto .universidade { font-size: 0.68rem; letter-spacing: 0.14em; }
+    .instituicao-texto .faculdade { font-size: 0.82rem; }
+    .instituicao-texto .campus { font-size: 0.72rem; }
+
+    .topo .descricao { font-size: 0.88rem; line-height: 1.6; }
+    .temas-ciencia span { font-size: 0.66rem; padding: 0.26rem 0.6rem; }
+
+    .estatisticas { margin-top: 1.2rem; padding-top: 0.9rem; }
+    .estatistica { padding: 0 0.9rem; }
+    .estatistica strong { font-size: 1.3rem; }
+    .estatistica span { font-size: 0.56rem; }
+
     .barra-interna { padding: 0.75rem 1.25rem 0.45rem; }
     .rotulo-indice { display: none; }
     main { padding: 1.3rem 1.25rem 4rem; }
@@ -667,244 +779,178 @@
     .conteudo-docx { padding: 1.4rem 1.3rem; margin: 0.8rem; }
     .titulo-modal { font-size: 0.92rem; }
     .botao-modal { padding: 0.4rem 0.6rem; font-size: 0.75rem; }
+    .visualizador-office { min-height: 65vh; }
   }
-
-  /* ===== Abertura institucional — versão compacta e responsiva ===== */
-  :root {
-    --largura: 1120px;
-    --verde-assinatura: #174b3b;
-    --verde-assinatura-2: #23664d;
-    --dourado: #b58a43;
-  }
-  .topo {
-    color: #17382d;
-    background:
-      radial-gradient(ellipse at 88% 10%, rgba(181,138,67,.13), transparent 34%),
-      radial-gradient(ellipse at 5% 95%, rgba(76,139,104,.13), transparent 38%),
-      linear-gradient(135deg,#f5f4eb 0%,#edf2e8 55%,#e5eee4 100%);
-    border-bottom: 1px solid #d7e2d4;
-  }
-  .topo::after {
-    background-image: radial-gradient(circle at 1px 1px, rgba(23,75,59,.075) 1px, transparent 0);
-    background-size: 24px 24px;
-  }
-  .topo-interno { max-width:1120px; padding:1.5rem 2rem 1.7rem; }
-  .instituicao {
-    display:grid; grid-template-columns:190px minmax(0,1fr) 92px;
-    align-items:center; gap:1.4rem; padding-bottom:1.15rem; margin-bottom:1.45rem;
-    border-bottom:1px solid rgba(23,75,59,.17);
-  }
-  .marca-curso,.marca-ufpa { display:flex; flex-direction:column; align-items:center; gap:.3rem; }
-  .marca-curso > span,.marca-ufpa > span {
-    color:#547365; font-size:.61rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700;
-  }
-  .selo,.selo-curso,.selo-ufpa {
-    background:transparent; border:0; border-radius:0; padding:0; box-shadow:none;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .selo-curso { width:190px; height:142px; }
-  .selo-ufpa { width:78px; height:78px; }
-  .selo img {
-    width:100%; height:100%; object-fit:contain;
-    mix-blend-mode:multiply;
-  }
-  .instituicao-texto {
-    display:flex; flex-direction:column; gap:.18rem; font-size:.82rem;
-    letter-spacing:.015em; text-transform:none; line-height:1.45; color:#547064;
-  }
-  .instituicao-texto .universidade {
-    color:#47745e; font-weight:800; text-transform:uppercase;
-    letter-spacing:.12em; font-size:.7rem;
-  }
-  .instituicao-texto strong {
-    color:#173f32; font-family:var(--fonte-titulo);
-    font-size:clamp(1.35rem,2.6vw,1.8rem); line-height:1.15; margin:.12rem 0;
-  }
-  .abertura {
-    display:grid; grid-template-columns:minmax(0,1.4fr) minmax(210px,.6fr);
-    align-items:center; gap:1.2rem; min-height:205px;
-  }
-  .selo-rotulo {
-    display:inline-flex; align-items:center; gap:.55rem; color:#7c612e;
-    font-size:.68rem; letter-spacing:.15em; margin-bottom:.55rem; font-weight:800;
-  }
-  .ponto-rotulo {
-    width:8px;height:8px;border-radius:50%;background:#b58a43;
-    box-shadow:0 0 0 5px rgba(181,138,67,.14);
-  }
-  .topo h1 {
-    color:#173f32; font-family:var(--fonte-titulo);
-    font-size:clamp(2.25rem,5.1vw,3.7rem); line-height:1.02;
-    letter-spacing:-.035em; max-width:700px; margin-bottom:.65rem;
-  }
-  .topo h1 em { color:#a47735; font-weight:600; }
-  .topo .descricao {
-    max-width:58ch; font-size:.94rem; color:#4d665a; line-height:1.65;
-  }
-  .temas-ciencia { display:flex; flex-wrap:wrap; gap:.42rem; margin-top:.95rem; }
-  .temas-ciencia span {
-    border:1px solid rgba(35,102,77,.2); background:rgba(255,255,255,.48);
-    color:#315c49; padding:.32rem .65rem; border-radius:999px; font-size:.69rem;
-  }
-  .ciencia-ilustracao {
-    min-height:190px; position:relative; display:flex; align-items:center; justify-content:center;
-    color:#23664d;
-  }
-  .orbita { position:absolute; width:170px;height:170px;border:1px solid rgba(35,102,77,.28);
-    border-radius:50%; transform:rotate(-28deg) scaleY(.48); }
-  .orbita-dois { width:170px;height:170px;transform:rotate(55deg) scaleY(.48);border-color:rgba(181,138,67,.45); }
-  .nucleo {
-    width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
-    color:#23664d;font-size:3rem;background:rgba(255,255,255,.5);
-    border:1px solid rgba(35,102,77,.25);box-shadow:0 0 35px rgba(35,102,77,.1);
-  }
-  .simbolo { position:absolute; color:#9a783f; font-size:1.5rem; }
-  .simbolo-a { top:20px;right:22%; }.simbolo-b { bottom:35px;left:16%;font-size:2rem; }.simbolo-c { top:48%;right:5%; }
-  .legenda-ciencia { position:absolute;bottom:0;color:#688174;font-size:.55rem;letter-spacing:.18em; }
-  .estatisticas {
-    gap:0; margin-top:1.2rem; padding-top:.9rem;
-    border-top:1px solid rgba(23,75,59,.16);
-  }
-  .estatistica { min-width:150px; padding-right:1.5rem; margin-right:1.5rem;
-    border-right:1px solid rgba(23,75,59,.16); }
-  .estatistica strong { color:#174b3b;font-family:var(--fonte-texto);font-size:1.35rem; }
-  .estatistica span { color:#668073;font-size:.62rem;letter-spacing:.1em; }
-  /* Formatos adicionais */
-  .etiqueta.slide { background:#fff0e5;color:#b45309; }
-  .etiqueta.planilha,.etiqueta.csv { background:#e5f4e9;color:#187443; }
-  .capa.slide { background:linear-gradient(145deg,#fff0e5,#fbd7bd);color:#b45309; }
-  .capa.planilha,.capa.csv { background:linear-gradient(145deg,#e5f4e9,#c6e8d1);color:#187443; }
-  .capa.slide svg,.capa.planilha svg,.capa.csv svg { width:42px;height:42px; }
-  .capa { flex-direction:column;gap:.4rem;font-weight:700;font-size:.72rem;letter-spacing:.07em; }
-  .visualizador-office { width:100%;height:100%;min-height:560px;border:0;background:#fff; }
-  @media(max-width:700px) {
-    .topo-interno { padding:1rem 1.05rem 1.35rem; }
-    .instituicao {
-      grid-template-columns:104px minmax(0,1fr); gap:.8rem;
-      margin-bottom:1.15rem; padding-bottom:.95rem;
-    }
-    .selo-curso { width:104px;height:100px; }
-    .marca-curso > span,.marca-ufpa > span { display:none; }
-    .marca-ufpa { grid-column:1;grid-row:2; }
-    .selo-ufpa { width:50px;height:50px; }
-    .instituicao-texto { grid-column:2;grid-row:1 / span 2;font-size:.68rem; }
-    .instituicao-texto .universidade { font-size:.59rem; }
-    .instituicao-texto strong { font-size:1.13rem; }
-    .abertura { grid-template-columns:1fr;gap:.15rem;min-height:0; }
-    .topo h1 { font-size:clamp(2.15rem,10vw,3rem);margin-bottom:.5rem; }
-    .topo .descricao { font-size:.86rem;line-height:1.55;max-width:54ch; }
-    .temas-ciencia { margin-top:.75rem;gap:.35rem; }
-    .temas-ciencia span { font-size:.65rem;padding:.28rem .55rem; }
-    .ciencia-ilustracao { min-height:112px;transform:scale(.78);margin:-.2rem 0; }
-    .estatisticas { gap:.65rem;margin-top:.7rem;padding-top:.7rem; }
-    .estatistica { min-width:0;flex:1;padding-right:.55rem;margin-right:0; }
-    .estatistica strong { font-size:1.1rem; }
-    .estatistica span { font-size:.53rem; }
-    .visualizador-office { min-height:65vh; }
-  }
-
-
-  /* ===== Ajuste visual: identidade azul-petróleo e marcas em destaque ===== */
-  .topo {
-    color:#16364a;
-    background:
-      radial-gradient(ellipse at 90% 8%,rgba(48,139,155,.12),transparent 35%),
-      radial-gradient(ellipse at 4% 92%,rgba(55,112,151,.10),transparent 38%),
-      linear-gradient(135deg,#f4f7f8 0%,#edf3f5 58%,#e6eff2 100%);
-    border-bottom:1px solid #d5e2e7;
-  }
-  .topo::after {
-    background-image:radial-gradient(circle at 1px 1px,rgba(22,67,91,.055) 1px,transparent 0);
-  }
-  .instituicao {
-    grid-template-columns:190px minmax(0,1fr) 90px;
-    border-bottom-color:rgba(22,67,91,.16);
-  }
-  .selo-curso { width:190px;height:150px; }
-  .selo-ufpa { width:82px;height:82px; }
-  .selo img { mix-blend-mode:multiply; }
-  .instituicao-texto { color:#526b78; }
-  .instituicao-texto .universidade { color:#24758a; }
-  .instituicao-texto strong { color:#163d53; }
-  .selo-rotulo { color:#24758a; }
-  .ponto-rotulo { background:#2a91a0;box-shadow:0 0 0 5px rgba(42,145,160,.13); }
-  .topo h1 { color:#163d53; }
-  .topo h1 em { color:#258b91; }
-  .topo .descricao { color:#506b79; }
-  .temas-ciencia span {
-    border-color:rgba(36,117,138,.22);
-    background:rgba(255,255,255,.62);
-    color:#285c70;
-  }
-  .ciencia-ilustracao { color:#267f91; }
-  .orbita { border-color:rgba(38,127,145,.28); }
-  .orbita-dois { border-color:rgba(46,107,148,.34); }
-  .nucleo {
-    color:#247d8d;background:rgba(255,255,255,.72);
-    border-color:rgba(38,127,145,.25);
-    box-shadow:0 0 35px rgba(38,127,145,.10);
-  }
-  .simbolo { color:#397b9b; }
-  .legenda-ciencia { color:#66818d; }
-  .estatisticas { border-top-color:rgba(22,67,91,.16); }
-  .estatistica { border-right-color:rgba(22,67,91,.16); }
-  .estatistica strong { color:#164c63; }
-  .estatistica span { color:#6a8490; }
-  @media(max-width:700px) {
-    .instituicao {
-      display:flex;flex-direction:column;align-items:center;gap:.55rem;
-      text-align:center;padding-bottom:1rem;margin-bottom:1rem;
-    }
-    .marca-curso,.marca-ufpa { display:flex; }
-    .marca-curso { width:100%; }
-    .marca-ufpa { position:absolute; }
-    .instituicao { position:relative; }
-    .marca-ufpa { top:1.1rem;right:1.15rem; }
-    .selo-curso { width:148px;height:116px; }
-    .selo-ufpa { width:54px;height:62px; }
-    .instituicao-texto { align-items:center;max-width:34rem;font-size:.75rem; }
-    .instituicao-texto .universidade { font-size:.62rem; }
-    .instituicao-texto strong { font-size:1.28rem; }
-    .marca-curso > span,.marca-ufpa > span { display:none; }
-    .abertura { margin-top:.2rem; }
-  }
-
 </style>
 </head>
 <body>
 
 <header class="topo">
+
+  <!-- Fundo decorativo: Física, Química, Biologia e Ciências Naturais -->
+  <svg class="fundo-ciencias" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id="padrao-ciencias" width="640" height="440" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+
+          <!-- FÍSICA: átomo de Bohr -->
+          <g transform="translate(70 70)">
+            <ellipse rx="44" ry="16" />
+            <ellipse rx="44" ry="16" transform="rotate(60)" />
+            <ellipse rx="44" ry="16" transform="rotate(120)" />
+            <circle r="5" fill="currentColor" />
+            <circle cx="44" cy="0" r="3" fill="currentColor" />
+            <circle cx="-22" cy="13" r="3" fill="currentColor" />
+          </g>
+
+          <!-- FÍSICA: onda senoidal -->
+          <path d="M170 60 q15 -34 30 0 t30 0 t30 0 t30 0" />
+          <path d="M170 60 h120" stroke-dasharray="3 5" opacity=".6" />
+
+          <!-- FÍSICA: pêndulo -->
+          <g transform="translate(360 20)">
+            <path d="M0 0 h56" />
+            <path d="M28 0 L10 70" />
+            <circle cx="10" cy="76" r="8" />
+            <path d="M28 0 L28 70" stroke-dasharray="3 4" opacity=".6" />
+            <path d="M28 40 a40 40 0 0 0 -8 0" />
+          </g>
+
+          <!-- FÍSICA: lente convexa e raios -->
+          <g transform="translate(480 50)">
+            <path d="M60 -30 q-14 30 0 60 q14 -30 0 -60z" />
+            <path d="M0 -14 L60 -14 L125 18" />
+            <path d="M0 14 L60 14 L125 -18" />
+            <path d="M0 0 H125" stroke-dasharray="3 5" opacity=".6" />
+          </g>
+
+          <!-- QUÍMICA: benzeno -->
+          <g transform="translate(70 230)">
+            <path d="M0 -38 L33 -19 L33 19 L0 38 L-33 19 L-33 -19 Z" />
+            <circle r="20" />
+          </g>
+
+          <!-- QUÍMICA: balão de Erlenmeyer -->
+          <g transform="translate(160 190)">
+            <path d="M16 0 h22 M20 0 v30 L0 78 q-4 10 6 10 h42 q10 0 6 -10 L34 30 v-30" />
+            <path d="M8 62 h38" opacity=".6" />
+            <circle cx="22" cy="72" r="3" />
+            <circle cx="33" cy="68" r="2" />
+          </g>
+
+          <!-- QUÍMICA: molécula de água e ligações -->
+          <g transform="translate(270 230)">
+            <circle r="13" />
+            <circle cx="-30" cy="26" r="8" />
+            <circle cx="30" cy="26" r="8" />
+            <path d="M-8 10 L-24 20 M8 10 L24 20" />
+          </g>
+
+          <!-- QUÍMICA: cadeia carbônica (zigue-zague) -->
+          <path d="M350 250 l22 -22 l22 22 l22 -22 l22 22 l22 -22 l22 22" />
+          <path d="M394 250 v28 M438 250 v28" opacity=".7" />
+
+          <!-- BIOLOGIA: hélice de DNA -->
+          <g transform="translate(520 150)">
+            <path d="M0 0 q40 20 0 40 t0 40 t0 40 t0 40" />
+            <path d="M40 0 q-40 20 0 40 t0 40 t0 40 t0 40" />
+            <path d="M6 10 h28 M6 30 h28 M6 50 h28 M6 70 h28 M6 90 h28 M6 110 h28 M6 130 h28 M6 150 h28" opacity=".65" />
+          </g>
+
+          <!-- BIOLOGIA: célula -->
+          <g transform="translate(95 370)">
+            <ellipse rx="52" ry="38" />
+            <circle cx="-6" cy="-2" r="14" />
+            <circle cx="-6" cy="-2" r="5" fill="currentColor" />
+            <ellipse cx="28" cy="14" rx="9" ry="5" />
+            <ellipse cx="-30" cy="18" rx="8" ry="4" />
+            <path d="M18 -18 q8 -6 14 2" />
+          </g>
+
+          <!-- BIOLOGIA: folha -->
+          <g transform="translate(220 335)">
+            <path d="M0 80 C0 20 40 -5 90 0 C90 50 60 90 0 80 Z" />
+            <path d="M0 80 L70 22" />
+            <path d="M24 62 L24 38 M42 48 L50 70 M56 34 L72 40" opacity=".7" />
+          </g>
+
+          <!-- BIOLOGIA: microscópio -->
+          <g transform="translate(350 330)">
+            <path d="M12 0 l22 -8 l12 30 l-22 8 z" />
+            <path d="M40 28 q40 20 14 64" />
+            <path d="M10 94 h70" />
+            <path d="M24 70 h30" />
+            <path d="M46 22 l10 -4" />
+          </g>
+
+          <!-- CIÊNCIAS DA NATUREZA: planeta com órbita -->
+          <g transform="translate(560 355)">
+            <circle r="20" />
+            <ellipse rx="40" ry="11" transform="rotate(-20)" />
+            <path d="M-16 -6 q16 8 32 0 M-18 6 q18 10 36 0" opacity=".6" />
+          </g>
+
+          <!-- Tabela periódica: células de elementos -->
+          <g transform="translate(445 255)" font-family="'Source Serif 4', Georgia, serif">
+            <rect width="46" height="46" rx="3" />
+            <text x="6" y="14" font-size="9" fill="currentColor" stroke="none">6</text>
+            <text x="12" y="36" font-size="22" fill="currentColor" stroke="none" font-weight="600">C</text>
+          </g>
+          <g transform="translate(497 255)" font-family="'Source Serif 4', Georgia, serif">
+            <rect width="46" height="46" rx="3" />
+            <text x="6" y="14" font-size="9" fill="currentColor" stroke="none">8</text>
+            <text x="12" y="36" font-size="22" fill="currentColor" stroke="none" font-weight="600">O</text>
+          </g>
+        </g>
+
+        <!-- Fórmulas e equações -->
+        <g fill="currentColor" stroke="none" font-family="'Source Serif 4', Georgia, 'Times New Roman', serif" font-style="italic">
+          <text x="170" y="120" font-size="22">E = mc²</text>
+          <text x="330" y="150" font-size="19">F = m · a</text>
+          <text x="470" y="140" font-size="17">v = λ · f</text>
+          <text x="18" y="160" font-size="17">pV = nRT</text>
+          <text x="260" y="320" font-size="16">ΔG = ΔH − TΔS</text>
+          <text x="20" y="440" font-size="15" font-style="normal">6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</text>
+          <text x="380" y="420" font-size="17" font-style="normal">H₂O · CO₂ · NaCl</text>
+          <text x="205" y="290" font-size="14" font-style="normal">pH = −log[H⁺]</text>
+          <text x="560" y="420" font-size="15" font-style="normal">ATP</text>
+          <text x="545" y="310" font-size="15" font-style="normal">A–T · C–G</text>
+          <text x="145" y="425" font-size="14" font-style="normal">CH₄ + 2O₂ → CO₂ + 2H₂O</text>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#padrao-ciencias)" />
+  </svg>
+
   <div class="topo-interno">
+
+    <!-- Identificação institucional -->
     <div class="instituicao">
-      <div class="marca-curso">
-        <div class="selo selo-curso"><img src="logo-ciencias-natureza.webp" alt="Logo da Licenciatura em Ciências Naturais"></div>
-        <span>Identidade do curso</span>
+      <div class="selo selo-ufpa">
+        <img src="brasao-ufpa.jpg" alt="Brasão da Universidade Federal do Pará">
       </div>
+
       <div class="instituicao-texto">
         <span class="universidade">Universidade Federal do Pará</span>
-        <strong>Licenciatura em Ciências Naturais</strong>
-        <span>Faculdade de Ciências Naturais</span>
-        <span>Campus Universitário do Tocantins · Cametá, Pará</span>
+        <span class="faculdade">Faculdade de Ciências Naturais</span>
+        <span class="curso">Licenciatura em Ciências Naturais</span>
+        <span class="campus">Campus Universitário do Tocantins · Cametá, Pará</span>
+        <span class="filete" aria-hidden="true"></span>
       </div>
-      <div class="marca-ufpa">
-        <div class="selo selo-ufpa"><img src="brasao-ufpa.jpg" alt="Brasão da Universidade Federal do Pará"></div>
-        <span>UFPA</span>
+
+      <div class="selo selo-curso">
+        <img src="logo-ciencias-natureza.webp" alt="Logo da Licenciatura em Ciências Naturais">
       </div>
     </div>
 
+    <!-- Apresentação do acervo -->
     <div class="abertura">
-      <div class="abertura-texto">
-        <span class="selo-rotulo"><span class="ponto-rotulo"></span> Repositório acadêmico</span>
-        <h1>Conhecimento que <em>transforma</em>.</h1>
-        <p class="descricao">Pesquisas, relatórios e produções acadêmicas do curso de Ciências Naturais da UFPA, reunidos em um só lugar para consulta e compartilhamento.</p>
-        <div class="temas-ciencia" aria-label="Áreas do curso">
-          <span>Biologia</span><span>Química</span><span>Física</span><span>Meio ambiente</span><span>Ensino de Ciências</span><span>Experimentação</span>
-        </div>
-      </div>
-      <div class="ciencia-ilustracao" aria-hidden="true">
-        <div class="orbita orbita-um"></div><div class="orbita orbita-dois"></div>
-        <div class="nucleo">✳</div><span class="simbolo simbolo-a">⚛</span><span class="simbolo simbolo-b">⌁</span><span class="simbolo simbolo-c">✧</span>
-        <span class="legenda-ciencia">CIÊNCIA · PESQUISA · EDUCAÇÃO</span>
+      <span class="selo-rotulo">Repositório acadêmico</span>
+      <h1>Acervo Acadêmico</h1>
+      <p class="subtitulo">Produção científica e didática da Licenciatura em Ciências Naturais</p>
+      <p class="descricao">Relatórios, pesquisas e trabalhos acadêmicos reunidos em um único espaço, para consulta, leitura e citação no padrão ABNT.</p>
+      <div class="temas-ciencia" aria-label="Áreas do conhecimento">
+        <span>Física</span><span>Química</span><span>Biologia</span><span>Meio ambiente</span><span>Ensino de Ciências</span><span>Experimentação</span>
       </div>
     </div>
 
@@ -1272,7 +1318,6 @@
   // ===== Trabalhos =====
   function criarTrabalho(t) {
     const ehPdf = t.tipo === "pdf";
-    const ehWord = t.tipo === "word";
     const rotulos = { pdf:"PDF", word:"Word", slide:"Apresentação", planilha:"Planilha", csv:"Planilha CSV", outro:"Arquivo" };
     const rotuloTipo = rotulos[t.tipo] || "Arquivo";
 
