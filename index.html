@@ -1299,7 +1299,7 @@
 
   // Citação no texto, sistema autor-data (NBR 10520:2023): (Sobrenome, ano)
   function montarCitacaoNoTexto(t) {
-    const ano = t.ano || "s.d.";
+    const ano = t.ano || "[s.d.]";
     const sobrenomes = (t.autores || [AUTOR_ABNT]).map(a => {
       const s = a.split(",")[0].trim().toLowerCase();
       return s.replace(/(^|\s)(\S)/g, (m, e, c) => e + c.toUpperCase());
