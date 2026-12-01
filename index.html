@@ -1113,7 +1113,10 @@
   const TIPO_TRABALHO = "Trabalho acadêmico";
   const INSTITUICAO_ABNT = "Faculdade de Ciências Naturais, Universidade Federal do Pará, Cametá";
   const INSTITUICAO_EXIBIDA = "Universidade Federal do Pará · Cametá/PA";
-  const URL_SITE = "https://www.trabalho.ufpa.cc.cd/";
+  // Endereço usado nas referências: pega sozinho o domínio em que o site está aberto.
+  // Só usa o endereço fixo abaixo se a página for aberta como arquivo no computador.
+  const URL_SITE_PADRAO = "https://www.trabalho.ufpa.cc.cd/";
+  const URL_SITE = location.protocol.startsWith("http") ? location.origin + "/" : URL_SITE_PADRAO;
 
   // Dados de cada trabalho para a citação ABNT (opcional).
   // A chave é o identificador do arquivo: o nome sem extensão, em minúsculas, sem acento, com hífens (o mesmo que aparece no link #t-...).
