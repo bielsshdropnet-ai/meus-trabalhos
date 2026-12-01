@@ -803,6 +803,72 @@
     .visualizador-office { min-height:65vh; }
   }
 
+
+  /* ===== Ajuste visual: identidade azul-petróleo e marcas em destaque ===== */
+  .topo {
+    color:#16364a;
+    background:
+      radial-gradient(ellipse at 90% 8%,rgba(48,139,155,.12),transparent 35%),
+      radial-gradient(ellipse at 4% 92%,rgba(55,112,151,.10),transparent 38%),
+      linear-gradient(135deg,#f4f7f8 0%,#edf3f5 58%,#e6eff2 100%);
+    border-bottom:1px solid #d5e2e7;
+  }
+  .topo::after {
+    background-image:radial-gradient(circle at 1px 1px,rgba(22,67,91,.055) 1px,transparent 0);
+  }
+  .instituicao {
+    grid-template-columns:190px minmax(0,1fr) 90px;
+    border-bottom-color:rgba(22,67,91,.16);
+  }
+  .selo-curso { width:190px;height:150px; }
+  .selo-ufpa { width:82px;height:82px; }
+  .selo img { mix-blend-mode:multiply; }
+  .instituicao-texto { color:#526b78; }
+  .instituicao-texto .universidade { color:#24758a; }
+  .instituicao-texto strong { color:#163d53; }
+  .selo-rotulo { color:#24758a; }
+  .ponto-rotulo { background:#2a91a0;box-shadow:0 0 0 5px rgba(42,145,160,.13); }
+  .topo h1 { color:#163d53; }
+  .topo h1 em { color:#258b91; }
+  .topo .descricao { color:#506b79; }
+  .temas-ciencia span {
+    border-color:rgba(36,117,138,.22);
+    background:rgba(255,255,255,.62);
+    color:#285c70;
+  }
+  .ciencia-ilustracao { color:#267f91; }
+  .orbita { border-color:rgba(38,127,145,.28); }
+  .orbita-dois { border-color:rgba(46,107,148,.34); }
+  .nucleo {
+    color:#247d8d;background:rgba(255,255,255,.72);
+    border-color:rgba(38,127,145,.25);
+    box-shadow:0 0 35px rgba(38,127,145,.10);
+  }
+  .simbolo { color:#397b9b; }
+  .legenda-ciencia { color:#66818d; }
+  .estatisticas { border-top-color:rgba(22,67,91,.16); }
+  .estatistica { border-right-color:rgba(22,67,91,.16); }
+  .estatistica strong { color:#164c63; }
+  .estatistica span { color:#6a8490; }
+  @media(max-width:700px) {
+    .instituicao {
+      display:flex;flex-direction:column;align-items:center;gap:.55rem;
+      text-align:center;padding-bottom:1rem;margin-bottom:1rem;
+    }
+    .marca-curso,.marca-ufpa { display:flex; }
+    .marca-curso { width:100%; }
+    .marca-ufpa { position:absolute; }
+    .instituicao { position:relative; }
+    .marca-ufpa { top:1.1rem;right:1.15rem; }
+    .selo-curso { width:148px;height:116px; }
+    .selo-ufpa { width:54px;height:62px; }
+    .instituicao-texto { align-items:center;max-width:34rem;font-size:.75rem; }
+    .instituicao-texto .universidade { font-size:.62rem; }
+    .instituicao-texto strong { font-size:1.28rem; }
+    .marca-curso > span,.marca-ufpa > span { display:none; }
+    .abertura { margin-top:.2rem; }
+  }
+
 </style>
 </head>
 <body>
