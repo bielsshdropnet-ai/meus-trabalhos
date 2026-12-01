@@ -131,7 +131,9 @@
     mix-blend-mode: multiply; /* some o fundo branco do .jpg do brasão */
   }
 
-  .selo-ufpa, .selo-curso { width: 200px; height: 200px; }
+  /* O logo do curso é mais largo e baixo, então ganha uma caixa maior para ficar do mesmo tamanho visual do brasão */
+  .selo-ufpa { width: 170px; height: 170px; }
+  .selo-curso { width: 250px; height: 250px; }
 
   .instituicao-texto {
     text-align: center;
@@ -819,7 +821,8 @@
       margin-bottom: 1.4rem;
     }
 
-    .selo-ufpa, .selo-curso { width: 150px; height: 150px; }
+    .selo-ufpa { width: 124px; height: 124px; }
+    .selo-curso { width: 176px; height: 176px; }
     .selo-ufpa { grid-area: ufpa; justify-self: start; }
     .selo-curso { grid-area: curso; justify-self: end; }
     .instituicao-texto { grid-area: texto; }
@@ -1106,7 +1109,7 @@
   const BRANCHES_POSSIVEIS = ["main", "master"];
 
   // Dados usados na citação ABNT e na linha de autoria de cada trabalho
-  const AUTOR_ABNT = "MENDES, Gabriel de Jesus Serrão";
+  const AUTOR_ABNT = "MENDES, G. J. S.";
   const TIPO_TRABALHO = "Trabalho acadêmico (Licenciatura em Ciências Naturais)";
   const INSTITUICAO_ABNT = "Faculdade de Ciências Naturais, Universidade Federal do Pará, Cametá";
   const INSTITUICAO_EXIBIDA = "Universidade Federal do Pará · Cametá/PA";
@@ -1252,6 +1255,17 @@
       texto: `${inicio}${t.titulo}${subtitulo}.${fim}`,
       html: `<p>${escaparHtml(inicio)}<strong>${escaparHtml(t.titulo)}</strong>${escaparHtml(subtitulo)}.${escaparHtml(fim)}</p>`,
     };
+  }
+
+  // Citação no texto, sistema autor-data (NBR 10520:2023): (Sobrenome, ano)
+  function montarCitacaoNoTexto(t) {
+    const ano = t.ano || "s.d.";
+    const sobrenomes = (t.autores || [AUTOR_ABNT]).map(a => {
+      const s = a.split(",")[0].trim().toLowerCase();
+      return s.replace(/(^|\s)(\S)/g, (m, e, c) => e + c.toUpperCase());
+    });
+    const nomes = sobrenomes.length > 3 ? `${sobrenomes[0]} et al.` : sobrenomes.join("; ");
+    return `(${nomes}, ${ano})`;
   }
 
   // Copia com negrito (para Word/Docs); se o navegador não permitir, copia só o texto
@@ -1486,7 +1500,8 @@
         <p class="autoria">${escaparHtml(INSTITUICAO_EXIBIDA)}</p>
         <div class="acoes">
           <button type="button" class="botao primario btn-ler">${ICONE_LER} Ler documento</button>
-          <button type="button" class="botao secundario btn-citar">${ICONE_CITAR} <span>Copiar citação</span></button>
+          <button type="button" class="botao secundario btn-citar" data-tipo="texto" title="Copia a citação para usar dentro do texto, por exemplo (Mendes, 2026)">${ICONE_CITAR} <span>Citar no texto</span></button>
+          <button type="button" class="botao secundario btn-citar" data-tipo="referencia" title="Copia a referência completa, para a lista de referências">${ICONE_CITAR} <span>Referência completa</span></button>
         </div>
       </div>
     `;
@@ -1498,18 +1513,23 @@
     el.querySelector(".titulo-trabalho").addEventListener("click", abrir);
     el.querySelector(".btn-ler").addEventListener("click", abrir);
 
-    const botaoCitar = el.querySelector(".btn-citar");
-    const rotuloCitar = botaoCitar.querySelector("span");
-    botaoCitar.addEventListener("click", async () => {
-      // Monta no momento do clique, para o "Acesso em" ser a data real da cópia
-      const ok = await copiarCitacao(t);
-      rotuloCitar.textContent = ok ? "Citação copiada ✓" : "Não foi possível copiar";
-      botaoCitar.classList.toggle("copiado", ok);
-      mostrarAviso(ok ? "Citação ABNT copiada. É só colar no seu trabalho." : "Não foi possível copiar a citação neste navegador.");
-      setTimeout(() => {
-        rotuloCitar.textContent = "Copiar citação";
-        botaoCitar.classList.remove("copiado");
-      }, 2200);
+    el.querySelectorAll(".btn-citar").forEach(botaoCitar => {
+      const rotuloCitar = botaoCitar.querySelector("span");
+      const rotuloOriginal = rotuloCitar.textContent;
+      const ehTexto = botaoCitar.dataset.tipo === "texto";
+      botaoCitar.addEventListener("click", async () => {
+        // Monta no momento do clique, para o "Acesso em" ser a data real da cópia
+        const ok = ehTexto ? await copiarTexto(montarCitacaoNoTexto(t)) : await copiarCitacao(t);
+        rotuloCitar.textContent = ok ? "Copiado ✓" : "Não foi possível copiar";
+        botaoCitar.classList.toggle("copiado", ok);
+        mostrarAviso(ok
+          ? (ehTexto ? "Citação no texto copiada. Cole no parágrafo do seu trabalho." : "Referência ABNT copiada. Cole na lista de referências.")
+          : "Não foi possível copiar neste navegador.");
+        setTimeout(() => {
+          rotuloCitar.textContent = rotuloOriginal;
+          botaoCitar.classList.remove("copiado");
+        }, 2200);
+      });
     });
 
     return el;
