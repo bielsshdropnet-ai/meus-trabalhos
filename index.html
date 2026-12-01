@@ -1101,6 +1101,29 @@
   const TIPO_TRABALHO = "Trabalho acadêmico (Licenciatura em Ciências Naturais)";
   const INSTITUICAO_ABNT = "Faculdade de Ciências Naturais, Universidade Federal do Pará, Cametá";
   const INSTITUICAO_EXIBIDA = "Universidade Federal do Pará · Cametá/PA";
+  const URL_SITE = "https://www.trabalho.ufpa.cc.cd/";
+
+  // Dados de cada trabalho para a citação ABNT (opcional).
+  // A chave é o identificador do arquivo: o nome sem extensão, em minúsculas, sem acento, com hífens (o mesmo que aparece no link #t-...).
+  // Campos: titulo, subtitulo, tipo, autores (lista no formato "SOBRENOME, Nome"). Qualquer campo pode ser omitido.
+  const INFO_TRABALHOS = {
+    // "relatorio-estagio-2026": {
+    //   titulo: "Relatório de observação",
+    //   subtitulo: "Ciências no 7º ano do ensino fundamental",
+    //   tipo: "Relatório de Estágio Supervisionado II",
+    //   autores: ["MENDES, Gabriel de Jesus Serrão"]
+    // },
+  };
+
+  // Quando o trabalho não está em INFO_TRABALHOS, o tipo é deduzido por palavras do nome do arquivo
+  const TIPOS_POR_PALAVRA = [
+    [/estagio/, "Relatório de Estágio Supervisionado"],
+    [/plano/, "Plano de aula"],
+    [/relatorio/, "Relatório"],
+    [/resenha/, "Resenha"],
+    [/artigo/, "Artigo"],
+    [/slide|apresentacao/, "Apresentação"],
+  ];
 
   const PALAVRAS_MINUSCULAS = ["de", "da", "do", "das", "dos", "e", "em", "a", "o", "para", "com", "na", "no", "nas", "nos", "ao", "por"];
   const MESES_ABNT = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
@@ -1188,12 +1211,53 @@
     return `${hoje.getDate()} ${MESES_ABNT[hoje.getMonth()]} ${hoje.getFullYear()}`;
   }
 
-  // Referência ABNT (NBR 6023) em texto puro — o texto só aparece para quem cola, o site mostra apenas o botão
+  // Completa cada trabalho com título, tipo e autores (de INFO_TRABALHOS ou deduzidos do nome do arquivo)
+  function enriquecerTrabalho(t) {
+    const info = INFO_TRABALHOS[t.id.replace(/^t-/, "")] || {};
+    const chave = t.id.replace(/^t-/, "");
+    const tipoDeduzido = (TIPOS_POR_PALAVRA.find(([re]) => re.test(chave)) || [])[1];
+    return {
+      ...t,
+      titulo: info.titulo || t.titulo,
+      subtitulo: info.subtitulo || "",
+      tipoTrabalho: info.tipo || tipoDeduzido || TIPO_TRABALHO,
+      autores: (info.autores && info.autores.length) ? info.autores : [AUTOR_ABNT],
+    };
+  }
+
+  // Autores no padrão ABNT: até 3 separados por ponto e vírgula; mais de 3, o primeiro seguido de "et al."
+  function formatarAutores(autores) {
+    return autores.length > 3 ? `${autores[0]} et al.` : autores.join("; ");
+  }
+
+  // Referência ABNT (NBR 6023): título em negrito (HTML) e versão em texto puro
   function montarCitacao(t) {
     const ano = t.ano || "[s.d.]";
-    return `${AUTOR_ABNT}. ${t.titulo}. ${ano}. ` +
-      `${TIPO_TRABALHO} – ${INSTITUICAO_ABNT}, ${ano}. ` +
-      `Disponível em: ${t.rawUrl}. Acesso em: ${dataAcessoABNT()}.`;
+    const autores = formatarAutores(t.autores || [AUTOR_ABNT]);
+    const tipo = t.tipoTrabalho || TIPO_TRABALHO;
+    const acesso = dataAcessoABNT();
+    const subtitulo = t.subtitulo ? `: ${t.subtitulo}` : "";
+    const fim = ` ${ano}. ${tipo} (Licenciatura em Ciências Naturais) – ${INSTITUICAO_ABNT}, ${ano}. Disponível em: ${URL_SITE}. Acesso em: ${acesso}.`;
+    const inicio = autores.endsWith(".") ? `${autores} ` : `${autores}. `;
+    return {
+      texto: `${inicio}${t.titulo}${subtitulo}.${fim}`,
+      html: `<p>${escaparHtml(inicio)}<strong>${escaparHtml(t.titulo)}</strong>${escaparHtml(subtitulo)}.${escaparHtml(fim)}</p>`,
+    };
+  }
+
+  // Copia com negrito (para Word/Docs); se o navegador não permitir, copia só o texto
+  async function copiarCitacao(t) {
+    const { texto, html } = montarCitacao(t);
+    try {
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        await navigator.clipboard.write([new ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob([texto], { type: "text/plain" }),
+        })]);
+        return true;
+      }
+    } catch (e) { /* cai para texto puro */ }
+    return copiarTexto(texto);
   }
 
   async function copiarTexto(texto) {
@@ -1273,6 +1337,7 @@
         rawUrl: getLinkRaw(branch, item.path),
         visualizarUrl: getLinkVisualizar(branch, item.path),
       }))
+      .map(enriquecerTrabalho)
       .sort((a, b) => b.ano.localeCompare(a.ano, "pt-BR") || a.titulo.localeCompare(b.titulo, "pt-BR"));
   }
 
@@ -1428,7 +1493,7 @@
     const rotuloCitar = botaoCitar.querySelector("span");
     botaoCitar.addEventListener("click", async () => {
       // Monta no momento do clique, para o "Acesso em" ser a data real da cópia
-      const ok = await copiarTexto(montarCitacao(t));
+      const ok = await copiarCitacao(t);
       rotuloCitar.textContent = ok ? "Citação copiada ✓" : "Não foi possível copiar";
       botaoCitar.classList.toggle("copiado", ok);
       mostrarAviso(ok ? "Citação ABNT copiada. É só colar no seu trabalho." : "Não foi possível copiar a citação neste navegador.");
