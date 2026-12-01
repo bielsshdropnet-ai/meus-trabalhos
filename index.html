@@ -865,8 +865,22 @@
     .barra-interna { padding: 0.75rem 1.25rem 0.45rem; }
     .rotulo-indice { display: none; }
     main { padding: 1.3rem 1.25rem 4rem; }
-    .trabalho, .esqueleto { grid-template-columns: 92px 1fr; gap: 1rem; padding: 0.95rem; }
-    .capa { width: 92px; }
+    /* Card no celular: capa maior à esquerda, e os botões numa grade embaixo, ocupando a largura toda */
+    .trabalho, .esqueleto { grid-template-columns: 120px 1fr; gap: 0.2rem 1rem; padding: 0.95rem; }
+    .capa { width: 120px; grid-column: 1; grid-row: 1 / span 3; align-self: start; }
+    .conteudo-trabalho { display: contents; }
+    .etiquetas, .titulo-trabalho, .autoria { grid-column: 2; }
+    .titulo-trabalho { align-self: start; }
+    .acoes {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+    .acoes .botao { justify-content: center; padding: 0.65rem 0.5rem; font-size: 0.78rem; }
+    .acoes .btn-ler { grid-column: 1 / -1; }
+    .acoes .btn-citar[data-tipo="referencia"] { grid-column: 1 / -1; }
     .titulo-trabalho { font-size: 1.08rem; }
     .autoria { font-size: 0.8rem; margin-bottom: 0.8rem; }
     .botao { padding: 0.55rem 0.85rem; font-size: 0.8rem; }
