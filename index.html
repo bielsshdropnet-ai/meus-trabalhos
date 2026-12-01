@@ -100,20 +100,22 @@
   }
 
   .selo {
-    background: #fff;
-    border-radius: 18px;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 10px;
-    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.32), 0 0 0 3px rgba(210, 172, 90, 0.55);
     flex-shrink: 0;
   }
 
-  .selo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .selo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
+  }
 
-  .selo-ufpa { width: 132px; height: 132px; }
-  .selo-curso { width: 168px; height: 132px; }
+  .selo-ufpa, .selo-curso { width: 190px; height: 190px; }
 
   .instituicao-texto {
     text-align: center;
@@ -569,7 +571,8 @@
 
   /* ===== Rodapé ===== */
   footer {
-    background: var(--verde-profundo);
+    background: linear-gradient(135deg, var(--petroleo-escuro) 0%, var(--petroleo) 55%, var(--petroleo-claro) 100%);
+    border-top: 4px solid var(--dourado);
     color: rgba(255,255,255,0.82);
     font-size: 0.86rem;
   }
@@ -582,12 +585,43 @@
     flex-wrap: wrap;
     gap: 1.5rem 3rem;
     justify-content: space-between;
+    align-items: center;
   }
 
   footer strong { color: #fff; font-family: var(--fonte-titulo); font-size: 1.02rem; font-weight: 600; display: block; margin-bottom: 0.3rem; }
   footer .direitos { margin-top: 0.8rem; font-size: 0.78rem; color: rgba(255,255,255,0.6); letter-spacing: 0.03em; }
-  footer a { text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.35); }
-  footer a:hover { border-bottom-color: #fff; color: #fff; }
+
+  .rotulo-contato {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--dourado);
+    margin-bottom: 0.55rem;
+  }
+
+  .caixa-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: #fff;
+    color: #202124;
+    text-decoration: none;
+    padding: 0.7rem 1.1rem 0.7rem 0.8rem;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .caixa-email:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32); }
+  .caixa-email:focus-visible { outline: 3px solid var(--dourado); outline-offset: 2px; }
+
+  .caixa-email svg { width: 30px; height: 30px; flex-shrink: 0; }
+
+  .caixa-email span { display: flex; flex-direction: column; line-height: 1.25; }
+  .caixa-email small { font-size: 0.68rem; color: #5f6368; letter-spacing: 0.03em; }
+  .caixa-email b { font-size: 0.9rem; font-weight: 600; overflow-wrap: anywhere; }
 
   /* ===== Aviso de cópia ===== */
   .aviso {
@@ -752,8 +786,9 @@
       margin-bottom: 1.2rem;
     }
 
-    .selo-ufpa { grid-area: ufpa; width: 104px; height: 104px; justify-self: start; }
-    .selo-curso { grid-area: curso; width: 132px; height: 104px; justify-self: end; }
+    .selo-ufpa, .selo-curso { width: 130px; height: 130px; }
+    .selo-ufpa { grid-area: ufpa; justify-self: start; }
+    .selo-curso { grid-area: curso; justify-self: end; }
     .instituicao-texto { grid-area: texto; }
     .instituicao-texto .universidade { font-size: 0.68rem; letter-spacing: 0.14em; }
     .instituicao-texto .faculdade { font-size: 0.82rem; }
@@ -991,8 +1026,18 @@
       <div class="direitos">MENDES, 2026</div>
     </div>
     <div>
-      <strong>Contato</strong>
-      <a href="mailto:gabigolgabriel421@gmail.com">gabigolgabriel421@gmail.com</a>
+      <span class="rotulo-contato">Contato</span>
+      <a class="caixa-email" href="mailto:gabigolgabriel421@gmail.com" aria-label="Enviar e-mail para gabigolgabriel421@gmail.com">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75V40h7c1.66 0 3-1.34 3-3V16.2z"/>
+          <path fill="#1e88e5" d="M3 16.2l3.61 1.96L13 23.7V40H6c-1.66 0-3-1.34-3-3V16.2z"/>
+          <polygon fill="#e53935" points="35,11.2 24,19.45 13,11.2 12,17 13,23.7 24,31.95 35,23.7 36,17"/>
+          <path fill="#c62828" d="M3 12.3v3.9l10 7.5V11.2L9.88 8.87C8.68 7.97 7.3 7.5 6 7.5c-1.66 0-3 1.34-3 3z" opacity="0"/>
+          <path fill="#fbc02d" d="M45 12.3v3.9l-10 7.5V11.2l3.12-2.33c2.01-1.51 4.88-.07 4.88 2.45z"/>
+          <path fill="#c62828" d="M3 12.3c0-2.52 2.87-3.96 4.88-2.45L13 13.7v10L3 16.2z"/>
+        </svg>
+        <span><small>Enviar e-mail</small><b>gabigolgabriel421@gmail.com</b></span>
+      </a>
     </div>
   </div>
 </footer>
